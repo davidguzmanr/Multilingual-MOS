@@ -2,8 +2,8 @@
 leaving every other annotator's annotations untouched. Every annotation is first fetched and saved to a JSON backup.
 Deletion is irreversible: run with --dry-run first (backs up and lists, deletes nothing), then with --yes.
 
-    python src/humansignal_reset_annotator.py --csv annotations/Yoruba.csv --annotator someone@example.com --dry-run
-    python src/humansignal_reset_annotator.py --csv annotations/Yoruba.csv --annotator someone@example.com --yes
+    python src/humansignal_reset_annotator.py --csv data/annotations/Yoruba.csv --annotator someone@example.com --dry-run
+    python src/humansignal_reset_annotator.py --csv data/annotations/Yoruba.csv --annotator someone@example.com --yes
 """
 import argparse, json, os, sys, time
 import pandas as pd, requests

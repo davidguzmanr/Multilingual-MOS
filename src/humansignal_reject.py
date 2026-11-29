@@ -9,7 +9,7 @@ a legacy token is sent as "Authorization: Token <key>" directly.
 
     python src/humansignal_reject.py --csv data/annotation-qc/Hausa_lalaabubakarsadiq_short.csv --dry-run
     python src/humansignal_reject.py --csv data/annotation-qc/Hausa_lalaabubakarsadiq_short.csv --comment "Please listen to the whole clip before rating."
-    python src/humansignal_reject.py --csv annotations/Hausa.csv --annotator someone@example.com --dry-run     # every annotation by that annotator
+    python src/humansignal_reject.py --csv data/annotations/Hausa.csv --annotator someone@example.com --dry-run     # every annotation by that annotator
 """
 import argparse, os, sys, time
 import pandas as pd, requests

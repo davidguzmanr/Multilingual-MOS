@@ -39,7 +39,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0]); ap.add_argument("--language", required=True)
     ap.add_argument("--exclude", nargs="*", default=[], help="annotators (emails) to drop entirely, e.g. work that was rejected and is being redone"); a = ap.parse_args()
     L = a.language
-    d = pd.read_csv(f"{REPO}/annotations/{L}.csv")
+    d = pd.read_csv(f"{REPO}/data/annotations/{L}.csv")
     if a.exclude: print(f"excluding {a.exclude}: {d.annotator.isin(a.exclude).sum()} annotations"); d = d[~d.annotator.isin(a.exclude)]
     for c in ["naturalness", "intelligibility"]: d[c] = d[c].str.extract(r"^(\d)").astype(int)
     clips = pd.read_csv(CLIPS, dtype={"clip_id": str}); clips = clips[clips.language == L]
