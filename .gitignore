@@ -245,3 +245,6 @@ repositories/UTMOSv2/
 upwork/
 data/proxy/
 data/hf-upload/
+data/annotation-qc/
+# I need to anonymize emails
+data/annotations/
