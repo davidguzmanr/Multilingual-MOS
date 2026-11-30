@@ -2,8 +2,15 @@
 
 One HumanSignal (Label Studio) project per language. Each task is one clip: the reference text, the audio player and
 the two 1-5 questions (naturalness, intelligibility). Instructions, question wording and hover hints are exactly those
-of the annotator tutorial in [../tutorial/](../tutorial/) (`dev/tutorial` branch); the two text constants in
-`build_surveys.py` are copies of the tutorial's and must be changed in both places.
+of the annotator tutorial in [../tutorial/](../tutorial/): both builders import them from
+[../survey_text.py](../survey_text.py), so there is one place to change them.
+
+The Yoruba, Swahili and Hausa folders are the surveys as deployed in November 2026 and are kept exactly as they were:
+shorter instructions and the earlier intelligibility labels (`1 - Hardly any` ... `5 - Every word`), which 4 of 14
+annotators read backwards as "hardly any problems". Starting with three languages was meant to surface issues like
+this one. Languages added later get the current text: labels that carry their own direction (`1 - Mostly wrong` ...
+`5 - Every word correct`) and instructions that say 5 is the best score and 1 the worst and repeat the definition of
+each score. `build_surveys.py` does not overwrite an existing language folder unless `--overwrite` is given.
 
 | Language | Tasks | Sentences | Systems (incl. ground truth) | Audio | Datasets |
 |---|---:|---:|---:|---:|---|
@@ -34,6 +41,7 @@ At about 25-30 s per clip plus the second question, one annotator needs roughly 
 python listening-study/surveys/build_surveys.py                     # all three languages
 python listening-study/surveys/build_surveys.py --languages Hausa
 python listening-study/surveys/build_surveys.py --api-key TOKEN     # also create the projects and import the tasks
+python listening-study/surveys/build_surveys.py --languages Hausa --overwrite   # rebuild a deployed folder (changes the record)
 ```
 
 ## Setting up a project by hand

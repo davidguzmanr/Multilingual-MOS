@@ -5,7 +5,9 @@ Eight clips, all in the LJSpeech voice, that show what the scores mean on the tw
 the same as in the reference text). Degraded clips come from real TTS systems trained on LJSpeech (Coqui VITS and Neural-HMM)
 and reproduce errors annotators will meet in the study: synthetic voice quality, a model that falls apart,
 mispronounced words, a skipped word. Rebuild with `python listening-study/tutorial/build_tutorial.py` (env `Multilingual-MOS`,
-GPU). Open `index.html` in a browser to listen to all clips with their target scores and notes.
+GPU). Open `index.html` in a browser to listen to all clips with their target scores and notes. The wording of the
+instructions, questions, options and hints lives in [../survey_text.py](../survey_text.py), shared with the surveys
+builder, so a change there reaches the tutorial and the surveys of every language built afterwards.
 
 | # | File | Naturalness | Intelligibility | What was done | Talking point |
 |---|---|:-:|:-:|---|---|

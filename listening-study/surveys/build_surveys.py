@@ -2,8 +2,14 @@
 
 One project per language. Every task is one clip: the reference text, the audio and the two 1-5 questions
 (naturalness, intelligibility) with the instructions, question wording and hover hints of the annotator
-tutorial (listening-study/tutorial/build_tutorial.py); the two text constants below are copied from there
-verbatim and must stay identical, so change them in both places.
+tutorial: both builders import them from listening-study/survey_text.py, so there is one place to change them.
+The instructions at the top of every task say that 5 is the best score and 1 the worst and repeat the
+definition of each score.
+
+The Yoruba, Swahili and Hausa folders are the surveys as deployed in November 2026, with shorter instructions and
+the earlier intelligibility labels ("1 - Hardly any" ... "5 - Every word", read backwards by some annotators).
+They are the record of what those annotators saw, so an existing <Language>/ folder is not overwritten unless
+--overwrite is given. Languages added later get the current wording from survey_text.py.
 
 Stimuli come from the Hugging Face dataset davidguzmanr/multilingual-mos-listening-test. Its root clips.csv
 has one row per clip (language, system, dataset, clip_id, text, duration, URL) with URLs pinned to the audio
@@ -19,6 +25,7 @@ Per language this writes surveys/<Language>/:
     python listening-study/surveys/build_surveys.py --languages Yoruba
     python listening-study/surveys/build_surveys.py --refresh             # re-download clips.csv first
     python listening-study/surveys/build_surveys.py --api-key TOKEN       # also create the projects and import the tasks
+    python listening-study/surveys/build_surveys.py --languages Hausa --overwrite   # rebuild a deployed folder (changes the record)
 """
 from __future__ import annotations
 
@@ -31,6 +38,9 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # listening-study/, for survey_text
+from survey_text import LABELING_CONFIG, instructions_html  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 HF_REPO = "davidguzmanr/multilingual-mos-listening-test"
 AUDIO_SHA = "a6ea421b24215d966c5e596673c4d45898938175"   # commit with the audio; every URL must point here
@@ -39,67 +49,6 @@ CLIPS_URL = f"https://huggingface.co/datasets/{HF_REPO}/resolve/{CLIPS_SHA}/clip
 LANGUAGES = {"Yoruba": "yo", "Swahili": "sw", "Hausa": "ha"}
 SEED = 42
 DEFAULT_BASE_URL = "https://app.humansignal.com"
-
-# ---------------------------------------------------------------------------------------------------------
-# Survey text: copied verbatim from listening-study/tutorial/build_tutorial.py (keep in sync)
-# ---------------------------------------------------------------------------------------------------------
-INSTRUCTIONS_HTML = (
-    "<p>You will hear a short speech clip in {language}, which may be a real recording or "
-    "computer-generated, together with the text it is supposed to say. Listen to the whole clip, "
-    "then answer two separate questions.</p>"
-    "<p><strong>1. Naturalness</strong> is about how the voice sounds.</p>"
-    "<ul>"
-    "<li>Does it sound like a real person speaking?</li>"
-    "<li>Judge only the sound, not whether the words are correct.</li>"
-    "</ul>"
-    "<p><strong>2. Intelligibility</strong> is about the words.</p>"
-    "<ul>"
-    "<li>Listen while reading the text: are all the words clear and the same as in the text? Look out for "
-    "words that are unclear, wrong, missing, added or repeated, or cut off.</li>"
-    "<li>Listen to the pronunciation: a word that is pronounced as a different word, even a similar-sounding "
-    "one, is a wrong word.</li>"
-    "<li>A word you cannot make out is an error, even if you can guess it from the text.</li>"
-    "</ul>"
-    "<p>Answer each question on its own: a natural voice can say the wrong words, and a poor voice can say "
-    "the right words.</p>"
-)
-LABELING_CONFIG = """\
-<View>
-  <!-- Hide the auto-assigned hotkey hints ([1]..[0] superscripts) next to each option: they clash with
-       the 1-5 scale values. The number keys still work; only the hint is hidden. -->
-  <Style>
-    .lsf-choice sup, .choice sup, .lsf-hint, sup.hint { display: none !important; }
-  </Style>
-  <HyperText name="instructions" value="$instructions_html" />
-
-  <View style="background:#f5f5f5;border-left:4px solid #aaa;padding:10px 16px;margin:12px 0;border-radius:4px;">
-    <Header value="Reference text" size="5" />
-    <Text name="ref_text" value="$reference_text" />
-  </View>
-
-  <Audio name="audio" value="$audio_url" />
-
-  <Header value="1. Naturalness: how natural does the voice sound, like a real person speaking? Judge only how it sounds, not whether the words are correct." size="4" />
-  <Choices name="naturalness" toName="audio" choice="single" showInline="true" required="true">
-    <Choice value="1 - Completely unnatural" hint="Severe distortion or garbling; barely sounds like speech." />
-    <Choice value="2 - Unnatural" hint="Strong artifacts or very unnatural rhythm and intonation throughout; clearly not a person." />
-    <Choice value="3 - Somewhat unnatural" hint="You can tell it is not a person, but it is not unpleasant to listen to." />
-    <Choice value="4 - Mostly natural" hint="Small artifacts or slightly odd rhythm, noticeable only when listening closely." />
-    <Choice value="5 - Completely natural" hint="Sounds like a real person speaking; no artifacts." />
-  </Choices>
-
-  <Header value="2. Intelligibility: are all the words clear and the same as in the text? Look out for words that are unclear, wrong, missing, added or repeated, or cut off." size="4" />
-  <Choices name="intelligibility" toName="audio" choice="single" showInline="true" required="true">
-    <Choice value="1 - Hardly any" hint="Most of the text is wrong or missing, it is a different sentence or a different language, or no words can be made out." />
-    <Choice value="2 - Only part of it" hint="Many words are unclear, wrong, missing or repeated, or a part of the text is skipped or cut off. You cannot follow the sentence without reading the text." />
-    <Choice value="3 - Most words" hint="Some words are unclear, wrong, missing, added or repeated, but you can still follow the sentence." />
-    <Choice value="4 - Almost every word" hint="Nearly everything is clear and as in the text. There is a small problem that hardly gets in the way." />
-    <Choice value="5 - Every word" hint="All words are clear and exactly the words in the text. Nothing is missing, added or changed." />
-  </Choices>
-</View>
-"""
-# ---------------------------------------------------------------------------------------------------------
-
 
 def load_clips(refresh: bool) -> list[dict]:
     """Read clips.csv (download it from the pinned commit if missing or --refresh) and check it."""
@@ -131,7 +80,7 @@ def build_language(lang: str, rows: list[dict], out_dir: Path) -> list[dict]:
     code = LANGUAGES[lang]
     clips = sorted((r for r in rows if r["language"] == lang), key=lambda r: (r["clip_id"], r["system"]))
     random.Random(SEED).shuffle(clips)
-    instructions = INSTRUCTIONS_HTML.format(language=lang)
+    instructions = instructions_html(lang)
     tasks, tracking = [], []
     for i, r in enumerate(clips, 1):
         uid = f"{code}-{i:04d}"
@@ -176,10 +125,15 @@ def main() -> None:
     ap.add_argument("--refresh", action="store_true", help="re-download clips.csv from the pinned commit")
     ap.add_argument("--api-key", help="HumanSignal API token: also create one project per language and import the tasks")
     ap.add_argument("--base-url", default=DEFAULT_BASE_URL)
+    ap.add_argument("--overwrite", action="store_true",
+                    help="rebuild a <Language>/ folder that already exists (the deployed surveys are kept as a record)")
     a = ap.parse_args()
     rows = load_clips(a.refresh)
     print(f"clips.csv: {len(rows)} stimuli, audio pinned to {HF_REPO}@{AUDIO_SHA[:8]}")
     for lang in a.languages:
+        if (HERE / lang).exists() and not a.overwrite:
+            print(f"{lang}: {(HERE / lang).relative_to(HERE.parent.parent)}/ exists (deployed survey, kept as a record); skipping, pass --overwrite to rebuild")
+            continue
         tasks = build_language(lang, rows, HERE / lang)
         if a.api_key:
             create_project_and_import(lang, tasks, a.api_key, a.base_url)
