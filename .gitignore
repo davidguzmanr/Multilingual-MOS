@@ -244,6 +244,9 @@ data/Open-Bible/
 data/jsut_ver1.1/
 data/jsut_ver1.1.zip
 data/JSUT-VITS/
+# KSS and the EveryVoice training sets (everyvoice-tts/prepare_data.py; NC licences, no redistribution)
+data/KSS/
+data/EveryVoice/
 # ground-truth and TTS audio live on Hugging Face, only metadata CSVs are tracked
 audios/**/*.wav
 audios/**/*.mp3
@@ -257,3 +260,6 @@ data/hf-upload/
 data/annotation-qc/
 # I need to anonymize emails
 data/annotations/
+everyvoice-tts/EveryVoice-Japanese/
+everyvoice-tts/EveryVoice-Korean/
+everyvoice-tts/EveryVoice-Indonesian/
