@@ -14,7 +14,7 @@ pinned at 3.2 and BAK raised to 4.1 (a BAK 4.07 clip had audible background nois
         --gate min_dnsmos_bak=4.1 --exclude-speakers 1605878cdc4b
     python "src/Hindi/sampler.py"
 """
-import glob, hashlib, os, re, shutil, subprocess, sys, tempfile, unicodedata
+import difflib, glob, hashlib, os, re, shutil, subprocess, sys, tempfile, unicodedata
 import pandas as pd, pyarrow.parquet as pq, soundfile as sf
 
 LANG, CODE = "Hindi", "hi"
@@ -37,8 +37,10 @@ N_INDICVOICES, N_FLEURS, N_COMMON_VOICE = 12, 11, 11   # 34 sentences for 9 syst
 IVR_DIR = f"{REPO}/data/IndicVoices-R/{LANG}"            # listening-study/tools/download_indicvoices_r.py: 101 parquet shards, 47 GB
 IVR_SCENARIO = "Extempore"                               # "Extempore" = prompted conversational speech (97% of the Hindi clips);
                                                          # "Read" = voice-assistant commands and Wikipedia sentences (3%)
-IVR_SPLITS = ("train", "test")                           # both: the test split (376 clips, 16 unseen speakers) alone yields only 15 clean
-                                                         # extempore candidates, too few for the quality gates; speakers are disjoint across splits
+IVR_SPLITS = ("test",)                                   # ground truth from the test split only (376 clips, 16 speakers unseen in train), as for FLEURS
+IVR_MAX_VERBATIM_DIFF = 2                                # words where `text` (standard spelling) may differ from `verbatim` (what was said): in
+                                                         # test these are pronunciation variants (बहुत/बहोत, पर/पे, क्षेत्र/छेत्र); exact equality
+                                                         # alone leaves 15 test candidates. The ASR check (max_cer_plain 0.15) still applies.
 IVR_SPEAKERS_PER_GENDER, IVR_MIN_WORDS = 3, 8            # IndicVoices-R Hindi: 384 speakers, median 7 clean clips each, 46% female
 IVR_EXCLUDE_TASKS = {"Ola/Uber Prompts", "Swiggy Prompts"}   # simulated phone calls: several dialogue turns acted by one speaker
 FLEURS_CONFIG = "hi_in"                                  # FLEURS hi test: 265 sentences, 209 female + 209 male readings, no speaker ids
@@ -221,7 +223,7 @@ _ivr_audio_cache = {}                                              # (shard, row
 
 
 def ivr_meta():
-    """All Hindi shards (train + test), metadata columns only; each row remembers its shard / row group / index for the audio."""
+    """Hindi shards of IVR_SPLITS, metadata columns only; each row remembers its shard / row group / index for the audio."""
     frames = []
     for f in sorted(f for s in IVR_SPLITS for f in glob.glob(f"{IVR_DIR}/{s}-*.parquet")):
         pf = pq.ParquetFile(f)
@@ -241,15 +243,21 @@ def ivr_audio(row):
     return _ivr_audio_cache[key][row.ivr_idx]["bytes"]
 
 
+def verbatim_diff(row):
+    """Number of words of `text` replaced, added or dropped in `verbatim` (word-level diff)."""
+    a, b = row.text.split(), str(row.verbatim).strip().split()
+    return sum(max(i2 - i1, j2 - j1) for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if op != "equal")
+
+
 def sample_indicvoices(n):
     """ai4bharat/indicvoices_r Hindi: IndicVoices field recordings restored to 48 kHz (demixing, dereverberation, enhancement).
-    `text` is the normalised transcript, `verbatim` what was actually said; only clips where both agree are candidates."""
+    `text` is the normalised transcript, `verbatim` what was actually said; clips where they differ in more than IVR_MAX_VERBATIM_DIFF words are dropped."""
     df = ivr_meta()
     df = df.assign(text=df.text.str.strip(), duration_s=df.duration.astype(float), speaker_id="ivr-" + df.speaker_id.astype(str),
                    gender=df.gender.str.lower(), age=df.age_group.fillna(""), domain="conversational",
                    source="IndicVoices-R " + df.scenario.str.lower() + ": " + df.task_name.fillna(""),
                    orig_id=df.ivr_file.map(os.path.basename).str.replace(".parquet", "", regex=False) + ":" + df.ivr_rg.astype(str) + ":" + df.ivr_idx.astype(str))
-    df = df[(df.scenario == IVR_SCENARIO) & ~df.task_name.isin(IVR_EXCLUDE_TASKS) & (df.text == df.verbatim.str.strip()) & df.duration_s.between(MIN_S, MAX_S)
+    df = df[(df.scenario == IVR_SCENARIO) & ~df.task_name.isin(IVR_EXCLUDE_TASKS) & (df.apply(verbatim_diff, axis=1) <= IVR_MAX_VERBATIM_DIFF) & df.duration_s.between(MIN_S, MAX_S)
             & df.text.map(text_ok) & (df.text.str.split().str.len() >= IVR_MIN_WORDS) & df.text.map(looks_complete)
             & (df.text.map(clean_extempore) if IVR_SCENARIO == "Extempore" else True)].drop_duplicates("text")
     df = df[~df.orig_id.isin(excluded()) & ~df.text.isin(excluded())]

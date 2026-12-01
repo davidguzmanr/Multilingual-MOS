@@ -6,7 +6,7 @@ TAPS,test/p32_u80_am.wav,quiet -42.99 LUFS; low peak -23.76 dBFS; DNSMOS OVRL 2.
 TAPS,test/p32_u27_am.wav,quiet -42.65 LUFS; low peak -24.93 dBFS
 TAPS,test/p32_u16_am.wav,quiet -43.58 LUFS; low peak -26.82 dBFS
 TAPS,test/p32_u12_am.wav,quiet -41.18 LUFS; low peak -25.03 dBFS; DNSMOS BAK 3.75; DNSMOS OVRL 2.955
-TAPS,test/p32_u51_am.wav,quiet -42.42 LUFS; low peak -21.52 dBFS; DNSMOS BAK 3.659; DNSMOS OVRL 2.832
+TAPS,test/p32_u51_am.wav,quiet -42.42 LUFS; DNSMOS BAK 3.659; DNSMOS OVRL 2.832
 TAPS,test/p32_u73_am.wav,quiet -42.71 LUFS; low peak -23.45 dBFS
 TAPS,test/p32_u20_am.wav,quiet -43.63 LUFS; low peak -25.93 dBFS
 TAPS,test/p32_u23_am.wav,quiet -43.67 LUFS; low peak -27.18 dBFS; DNSMOS BAK 3.734; DNSMOS OVRL 2.636
@@ -21,7 +21,7 @@ TAPS,test/p32_u65_am.wav,quiet -43.82 LUFS; low peak -26.91 dBFS
 TAPS,test/p32_u13_am.wav,quiet -42.43 LUFS; low peak -26.1 dBFS
 TAPS,test/p32_u99_am.wav,quiet -43.55 LUFS; low peak -25.92 dBFS
 TAPS,test/p32_u68_am.wav,quiet -41.5 LUFS; low peak -23.12 dBFS
-TAPS,test/p32_u02_am.wav,quiet -42.65 LUFS; low peak -21.68 dBFS
+TAPS,test/p32_u02_am.wav,quiet -42.65 LUFS
 TAPS,test/p32_u29_am.wav,quiet -42.54 LUFS; low peak -24.18 dBFS; DNSMOS OVRL 2.924
 TAPS,test/p32_u75_am.wav,quiet -41.6 LUFS; low peak -25.44 dBFS
 TAPS,test/p32_u96_am.wav,quiet -42.45 LUFS; low peak -24.32 dBFS; DNSMOS OVRL 2.891
@@ -30,11 +30,11 @@ TAPS,test/p32_u60_am.wav,quiet -43.19 LUFS; low peak -24.19 dBFS
 TAPS,test/p32_u70_am.wav,quiet -41.97 LUFS; low peak -23.72 dBFS
 TAPS,test/p32_u62_am.wav,quiet -42.33 LUFS; low peak -25.04 dBFS
 TAPS,test/p32_u91_am.wav,quiet -42.54 LUFS; low peak -24.87 dBFS
-TAPS,test/p32_u97_am.wav,quiet -42.32 LUFS; low peak -21.16 dBFS
+TAPS,test/p32_u97_am.wav,quiet -42.32 LUFS
 TAPS,test/p32_u14_am.wav,quiet -43.09 LUFS; low peak -25.62 dBFS; DNSMOS OVRL 2.985
 TAPS,test/p32_u81_am.wav,quiet -42.55 LUFS; low peak -24.94 dBFS; DNSMOS BAK 3.66; DNSMOS OVRL 2.799
 TAPS,test/p32_u35_am.wav,quiet -43.39 LUFS; low peak -24.37 dBFS
-TAPS,test/p32_u69_am.wav,quiet -39.91 LUFS; low peak -23.79 dBFS
+TAPS,test/p32_u69_am.wav,low peak -23.79 dBFS
 TAPS,test/p32_u22_am.wav,quiet -43.56 LUFS; low peak -27.45 dBFS
 TAPS,test/p32_u88_am.wav,quiet -43.66 LUFS; low peak -27.82 dBFS
 TAPS,test/p32_u25_am.wav,quiet -42.06 LUFS; low peak -26.31 dBFS
@@ -52,225 +52,156 @@ TAPS,test/p32_u56_am.wav,quiet -42.79 LUFS; low peak -26.02 dBFS
 TAPS,test/p32_u15_am.wav,quiet -43.39 LUFS; low peak -27.74 dBFS
 TAPS,test/p32_u58_am.wav,quiet -43.74 LUFS; low peak -26.65 dBFS; DNSMOS BAK 3.742; DNSMOS OVRL 2.907
 TAPS,test/p32_u74_am.wav,quiet -42.99 LUFS; low peak -27.67 dBFS
-TAPS,dev/p69_u08_am.wav,quiet -45.45 LUFS; low peak -30.07 dBFS; DNSMOS OVRL 2.974
-TAPS,dev/p69_u37_am.wav,quiet -44.22 LUFS; low peak -29.0 dBFS
-TAPS,dev/p69_u09_am.wav,quiet -44.46 LUFS; low peak -28.04 dBFS
-TAPS,dev/p69_u36_am.wav,quiet -43.2 LUFS; low peak -27.61 dBFS
-TAPS,dev/p69_u06_am.wav,quiet -44.89 LUFS; low peak -27.48 dBFS
-TAPS,dev/p69_u34_am.wav,quiet -44.11 LUFS; low peak -28.28 dBFS; DNSMOS OVRL 2.936
-TAPS,dev/p69_u05_am.wav,quiet -44.27 LUFS; low peak -29.09 dBFS; DNSMOS OVRL 2.932
-TAPS,dev/p69_u75_am.wav,quiet -44.5 LUFS; low peak -26.72 dBFS
-TAPS,dev/p69_u62_am.wav,quiet -45.09 LUFS; low peak -29.18 dBFS
-TAPS,dev/p69_u74_am.wav,quiet -43.27 LUFS; low peak -27.24 dBFS
-TAPS,dev/p69_u55_am.wav,quiet -44.69 LUFS; low peak -28.14 dBFS
-TAPS,dev/p69_u67_am.wav,quiet -43.25 LUFS; low peak -28.92 dBFS; DNSMOS OVRL 2.778
-TAPS,dev/p69_u48_am.wav,quiet -43.45 LUFS; low peak -25.32 dBFS
-TAPS,dev/p69_u60_am.wav,quiet -44.92 LUFS; low peak -28.4 dBFS; DNSMOS OVRL 2.956
-TAPS,dev/p69_u64_am.wav,quiet -44.14 LUFS; low peak -28.63 dBFS; DNSMOS OVRL 2.967
-TAPS,dev/p69_u52_am.wav,quiet -44.02 LUFS; low peak -28.1 dBFS; DNSMOS OVRL 2.972
-TAPS,dev/p69_u58_am.wav,quiet -44.63 LUFS; low peak -28.84 dBFS
-TAPS,dev/p69_u44_am.wav,quiet -43.48 LUFS; low peak -26.93 dBFS
-TAPS,dev/p69_u78_am.wav,quiet -45.77 LUFS; low peak -29.27 dBFS
-TAPS,dev/p69_u07_am.wav,quiet -44.04 LUFS; low peak -26.93 dBFS; DNSMOS OVRL 2.971
-TAPS,dev/p69_u16_am.wav,quiet -44.29 LUFS; low peak -26.49 dBFS
-TAPS,dev/p69_u38_am.wav,quiet -42.93 LUFS; low peak -27.07 dBFS
-TAPS,dev/p69_u45_am.wav,quiet -45.14 LUFS; low peak -29.76 dBFS
-TAPS,dev/p69_u85_am.wav,quiet -43.92 LUFS; low peak -27.36 dBFS; DNSMOS OVRL 2.982
-TAPS,dev/p69_u02_am.wav,quiet -44.3 LUFS; low peak -29.2 dBFS
-TAPS,dev/p69_u29_am.wav,quiet -44.51 LUFS; low peak -27.13 dBFS; DNSMOS OVRL 2.962
-TAPS,dev/p69_u87_am.wav,quiet -45.15 LUFS; low peak -27.86 dBFS; DNSMOS OVRL 2.902
-TAPS,dev/p69_u50_am.wav,quiet -44.43 LUFS; low peak -27.39 dBFS
-TAPS,dev/p69_u59_am.wav,quiet -44.47 LUFS; low peak -27.99 dBFS
-TAPS,dev/p69_u88_am.wav,quiet -44.56 LUFS; low peak -27.73 dBFS
-TAPS,dev/p69_u25_am.wav,quiet -45.47 LUFS; low peak -30.21 dBFS
-TAPS,dev/p69_u35_am.wav,quiet -43.44 LUFS; low peak -28.31 dBFS
-TAPS,dev/p69_u79_am.wav,quiet -43.27 LUFS; low peak -27.29 dBFS; DNSMOS OVRL 2.986
-TAPS,dev/p69_u24_am.wav,quiet -44.72 LUFS; low peak -29.02 dBFS
-TAPS,dev/p69_u92_am.wav,quiet -44.34 LUFS; low peak -27.83 dBFS; DNSMOS OVRL 2.943
-TAPS,dev/p69_u99_am.wav,quiet -44.62 LUFS; low peak -28.14 dBFS
-TAPS,dev/p69_u89_am.wav,quiet -44.73 LUFS; low peak -26.25 dBFS
-TAPS,dev/p69_u11_am.wav,quiet -45.75 LUFS; low peak -30.64 dBFS
-TAPS,dev/p69_u54_am.wav,quiet -43.91 LUFS; low peak -25.98 dBFS; DNSMOS OVRL 2.908
-TAPS,dev/p69_u00_am.wav,quiet -45.56 LUFS; low peak -29.82 dBFS; DNSMOS OVRL 2.812
-TAPS,dev/p69_u57_am.wav,quiet -44.88 LUFS; low peak -27.02 dBFS
-TAPS,dev/p69_u04_am.wav,quiet -44.96 LUFS; low peak -29.89 dBFS; DNSMOS BAK 3.787; DNSMOS OVRL 2.781
-TAPS,dev/p69_u77_am.wav,quiet -44.57 LUFS; low peak -25.2 dBFS
-TAPS,dev/p69_u98_am.wav,quiet -44.72 LUFS; low peak -28.08 dBFS
-TAPS,dev/p69_u23_am.wav,quiet -43.92 LUFS; low peak -29.46 dBFS
-TAPS,train/p47_u72_am.wav,quiet -40.93 LUFS; low peak -24.43 dBFS
-TAPS,train/p47_u13_am.wav,quiet -39.5 LUFS; low peak -21.21 dBFS
-TAPS,train/p47_u46_am.wav,quiet -42.42 LUFS; low peak -23.84 dBFS; DNSMOS BAK 3.511; DNSMOS OVRL 2.681
-TAPS,train/p47_u97_am.wav,quiet -40.77 LUFS; low peak -26.14 dBFS
-TAPS,train/p47_u59_am.wav,quiet -41.33 LUFS; low peak -23.46 dBFS; DNSMOS BAK 3.766; DNSMOS OVRL 2.865
-TAPS,train/p47_u18_am.wav,quiet -39.86 LUFS
-TAPS,train/p47_u82_am.wav,quiet -41.85 LUFS; low peak -24.35 dBFS; DNSMOS OVRL 2.835
-TAPS,train/p47_u01_am.wav,quiet -40.87 LUFS; low peak -24.46 dBFS
-TAPS,train/p47_u42_am.wav,quiet -41.48 LUFS; low peak -24.97 dBFS; DNSMOS BAK 3.742; DNSMOS OVRL 2.938
-TAPS,train/p47_u20_am.wav,quiet -41.9 LUFS; low peak -23.54 dBFS; DNSMOS OVRL 2.942
-TAPS,train/p47_u77_am.wav,quiet -42.03 LUFS; low peak -23.67 dBFS; DNSMOS OVRL 2.901
-TAPS,train/p47_u34_am.wav,quiet -41.99 LUFS; low peak -24.87 dBFS
-TAPS,train/p47_u76_am.wav,quiet -41.58 LUFS; low peak -24.7 dBFS
-TAPS,train/p47_u23_am.wav,quiet -40.75 LUFS; low peak -20.9 dBFS; DNSMOS OVRL 2.972
-TAPS,train/p47_u30_am.wav,quiet -41.3 LUFS; low peak -24.56 dBFS
-TAPS,train/p47_u47_am.wav,quiet -41.37 LUFS; low peak -24.37 dBFS
-TAPS,train/p47_u10_am.wav,quiet -39.97 LUFS; low peak -21.8 dBFS
-TAPS,train/p47_u71_am.wav,quiet -41.95 LUFS; low peak -25.19 dBFS; DNSMOS OVRL 2.939
-TAPS,train/p47_u26_am.wav,quiet -40.57 LUFS; low peak -23.44 dBFS
-TAPS,train/p47_u65_am.wav,quiet -41.63 LUFS; low peak -23.73 dBFS
-TAPS,train/p47_u21_am.wav,quiet -40.14 LUFS; low peak -20.66 dBFS
-TAPS,train/p47_u03_am.wav,quiet -41.69 LUFS; low peak -25.75 dBFS; DNSMOS BAK 3.743; DNSMOS OVRL 2.793
-TAPS,train/p47_u11_am.wav,quiet -40.28 LUFS; low peak -24.13 dBFS
-TAPS,train/p47_u50_am.wav,quiet -42.1 LUFS; low peak -23.13 dBFS
-TAPS,train/p47_u60_am.wav,quiet -41.55 LUFS; low peak -23.44 dBFS
-TAPS,train/p47_u07_am.wav,quiet -41.23 LUFS; low peak -25.19 dBFS
-TAPS,train/p47_u33_am.wav,quiet -40.85 LUFS; low peak -24.6 dBFS
-TAPS,train/p47_u96_am.wav,quiet -40.04 LUFS; low peak -22.03 dBFS
-TAPS,train/p47_u61_am.wav,quiet -41.85 LUFS; low peak -23.27 dBFS; DNSMOS BAK 3.63; DNSMOS OVRL 2.699
-TAPS,train/p47_u52_am.wav,quiet -40.82 LUFS; low peak -23.49 dBFS
-TAPS,train/p47_u16_am.wav,quiet -40.12 LUFS; low peak -24.06 dBFS; DNSMOS BAK 3.796; DNSMOS OVRL 2.94
-TAPS,train/p47_u56_am.wav,quiet -41.85 LUFS; low peak -22.49 dBFS
-TAPS,train/p47_u43_am.wav,quiet -41.4 LUFS; low peak -23.08 dBFS; DNSMOS BAK 3.761; DNSMOS OVRL 2.716
-TAPS,train/p47_u19_am.wav,quiet -40.02 LUFS; low peak -24.46 dBFS
-TAPS,train/p47_u06_am.wav,quiet -41.74 LUFS; low peak -25.34 dBFS
-TAPS,train/p47_u78_am.wav,quiet -41.24 LUFS; low peak -24.04 dBFS
-TAPS,train/p47_u44_am.wav,quiet -41.05 LUFS; low peak -22.42 dBFS
-TAPS,train/p47_u55_am.wav,quiet -41.17 LUFS; low peak -21.37 dBFS
-TAPS,train/p47_u17_am.wav,quiet -40.87 LUFS; low peak -25.0 dBFS; DNSMOS BAK 3.454; DNSMOS OVRL 2.711
-TAPS,train/p47_u74_am.wav,quiet -42.3 LUFS; low peak -24.35 dBFS
-TAPS,train/p47_u04_am.wav,quiet -40.32 LUFS; low peak -25.34 dBFS
-TAPS,train/p47_u09_am.wav,quiet -39.95 LUFS; low peak -23.81 dBFS
-TAPS,train/p47_u54_am.wav,quiet -41.83 LUFS; low peak -26.32 dBFS
-TAPS,test/p56_u82_am.wav,quiet -38.95 LUFS; low peak -20.14 dBFS
-TAPS,test/p56_u71_am.wav,quiet -40.06 LUFS; low peak -21.85 dBFS; DNSMOS OVRL 2.948
+TAPS,test/p41_u46_am.wav,quiet -42.05 LUFS; low peak -23.42 dBFS
+TAPS,test/p41_u80_am.wav,quiet -41.96 LUFS; low peak -22.76 dBFS
+TAPS,test/p24_u33_am.wav,low peak -22.04 dBFS; DNSMOS BAK 3.779; DNSMOS OVRL 2.982
+TAPS,test/p56_u71_am.wav,quiet -40.06 LUFS; DNSMOS OVRL 2.948
 TAPS,test/p56_u21_am.wav,quiet -40.52 LUFS; low peak -22.63 dBFS; DNSMOS BAK 3.616; DNSMOS OVRL 2.721
-TAPS,test/p56_u22_am.wav,quiet -38.54 LUFS; low peak -20.85 dBFS; DNSMOS BAK 3.375; DNSMOS OVRL 2.777
-TAPS,test/p56_u13_am.wav,quiet -39.32 LUFS; DNSMOS BAK 3.776; DNSMOS OVRL 2.786
-TAPS,test/p56_u96_am.wav,quiet -38.86 LUFS
-TAPS,test/p56_u75_am.wav,quiet -38.17 LUFS
-TAPS,test/p56_u16_am.wav,quiet -39.67 LUFS; low peak -21.67 dBFS
-TAPS,test/p56_u73_am.wav,quiet -39.36 LUFS; DNSMOS BAK 3.564; DNSMOS OVRL 2.613
-TAPS,train/p12_u66_am.wav,quiet -45.27 LUFS; low peak -28.33 dBFS; DNSMOS BAK 3.404; DNSMOS OVRL 2.396
-TAPS,train/p12_u67_am.wav,quiet -42.7 LUFS; low peak -25.81 dBFS; DNSMOS BAK 3.776; DNSMOS OVRL 2.688
-TAPS,train/p12_u84_am.wav,quiet -43.23 LUFS; low peak -27.33 dBFS; DNSMOS OVRL 2.893
-TAPS,train/p12_u19_am.wav,quiet -40.88 LUFS; low peak -22.13 dBFS
-TAPS,train/p12_u78_am.wav,quiet -42.69 LUFS; low peak -26.61 dBFS; DNSMOS OVRL 2.973
-TAPS,train/p12_u29_am.wav,quiet -43.18 LUFS; low peak -23.78 dBFS; DNSMOS OVRL 2.954
-TAPS,train/p12_u01_am.wav,quiet -42.5 LUFS; low peak -24.46 dBFS; DNSMOS OVRL 2.939
-TAPS,train/p12_u94_am.wav,quiet -42.42 LUFS; low peak -24.82 dBFS; DNSMOS OVRL 2.949
-TAPS,train/p12_u12_am.wav,quiet -41.5 LUFS; low peak -23.09 dBFS; DNSMOS OVRL 2.968
-TAPS,train/p12_u80_am.wav,quiet -44.87 LUFS; low peak -28.16 dBFS; DNSMOS OVRL 2.948
-TAPS,train/p12_u15_am.wav,quiet -40.99 LUFS; low peak -23.1 dBFS
-TAPS,train/p12_u04_am.wav,quiet -39.83 LUFS
-TAPS,train/p12_u63_am.wav,quiet -42.3 LUFS; low peak -25.57 dBFS; DNSMOS OVRL 2.973
-TAPS,train/p12_u37_am.wav,quiet -43.41 LUFS; low peak -26.84 dBFS; DNSMOS BAK 3.758; DNSMOS OVRL 2.852
-TAPS,train/p12_u35_am.wav,quiet -41.57 LUFS; low peak -23.4 dBFS
-TAPS,train/p12_u90_am.wav,quiet -43.8 LUFS; low peak -27.35 dBFS
-TAPS,train/p12_u89_am.wav,quiet -43.23 LUFS; low peak -23.95 dBFS; DNSMOS OVRL 2.938
-TAPS,train/p12_u27_am.wav,quiet -42.57 LUFS; low peak -26.32 dBFS; DNSMOS OVRL 2.796
-TAPS,train/p12_u40_am.wav,quiet -44.29 LUFS; low peak -27.41 dBFS; DNSMOS OVRL 2.899
-TAPS,train/p12_u38_am.wav,quiet -42.28 LUFS; low peak -25.11 dBFS; DNSMOS OVRL 2.871
-TAPS,train/p12_u79_am.wav,quiet -43.32 LUFS; low peak -23.15 dBFS; DNSMOS OVRL 2.824
-TAPS,train/p12_u34_am.wav,quiet -42.48 LUFS; low peak -25.51 dBFS
-TAPS,train/p12_u82_am.wav,quiet -43.08 LUFS; low peak -25.24 dBFS; DNSMOS OVRL 2.817
-TAPS,train/p12_u16_am.wav,quiet -39.71 LUFS; low peak -21.66 dBFS
-TAPS,train/p12_u13_am.wav,quiet -38.41 LUFS; low peak -20.98 dBFS
-TAPS,train/p12_u09_am.wav,quiet -39.32 LUFS; low peak -22.28 dBFS
-TAPS,train/p12_u08_am.wav,quiet -39.83 LUFS; low peak -22.0 dBFS
-TAPS,train/p12_u21_am.wav,quiet -40.59 LUFS; low peak -23.39 dBFS
-TAPS,train/p12_u99_am.wav,quiet -41.66 LUFS; low peak -21.1 dBFS; DNSMOS OVRL 2.925
-TAPS,train/p12_u61_am.wav,quiet -42.28 LUFS; low peak -25.91 dBFS; DNSMOS OVRL 2.769
-TAPS,train/p12_u02_am.wav,quiet -41.33 LUFS; low peak -24.08 dBFS
-TAPS,train/p12_u32_am.wav,quiet -43.99 LUFS; low peak -27.0 dBFS; DNSMOS OVRL 2.896
-TAPS,train/p12_u85_am.wav,quiet -42.99 LUFS; low peak -25.77 dBFS; DNSMOS OVRL 2.799
-TAPS,train/p12_u46_am.wav,quiet -42.17 LUFS; low peak -26.03 dBFS; DNSMOS OVRL 2.885
-TAPS,train/p12_u30_am.wav,quiet -42.44 LUFS; low peak -24.32 dBFS; DNSMOS OVRL 2.989
-TAPS,train/p12_u77_am.wav,quiet -43.27 LUFS; low peak -25.77 dBFS; DNSMOS OVRL 2.891
-TAPS,train/p12_u05_am.wav,quiet -38.47 LUFS
-TAPS,train/p12_u73_am.wav,quiet -43.23 LUFS; low peak -25.32 dBFS; DNSMOS OVRL 2.862
-TAPS,train/p12_u17_am.wav,quiet -39.04 LUFS; low peak -22.94 dBFS; DNSMOS OVRL 2.991
-TAPS,train/p12_u20_am.wav,quiet -42.34 LUFS; low peak -22.38 dBFS; DNSMOS OVRL 2.998
-TAPS,train/p12_u87_am.wav,quiet -43.07 LUFS; low peak -25.69 dBFS
-TAPS,train/p12_u22_am.wav,quiet -41.0 LUFS; low peak -20.62 dBFS
-TAPS,train/p12_u28_am.wav,quiet -42.08 LUFS; low peak -24.15 dBFS; DNSMOS OVRL 2.815
-TAPS,train/p12_u44_am.wav,quiet -43.24 LUFS; low peak -27.22 dBFS; DNSMOS OVRL 2.977
-TAPS,train/p12_u23_am.wav,quiet -42.32 LUFS; low peak -25.7 dBFS; DNSMOS OVRL 2.992
-TAPS,train/p15_u62_am.wav,quiet -41.11 LUFS; low peak -21.71 dBFS
-TAPS,train/p15_u50_am.wav,quiet -40.68 LUFS; low peak -21.51 dBFS
-TAPS,train/p15_u13_am.wav,quiet -40.88 LUFS; low peak -21.86 dBFS
-TAPS,train/p15_u85_am.wav,quiet -39.86 LUFS; low peak -21.15 dBFS
-TAPS,train/p15_u80_am.wav,quiet -41.78 LUFS; low peak -21.42 dBFS
-TAPS,train/p15_u66_am.wav,quiet -42.4 LUFS; low peak -25.77 dBFS
-TAPS,train/p15_u46_am.wav,quiet -40.04 LUFS; low peak -21.02 dBFS
-TAPS,train/p15_u58_am.wav,quiet -42.16 LUFS; low peak -26.05 dBFS; DNSMOS OVRL 2.978
-TAPS,train/p15_u26_am.wav,quiet -40.51 LUFS; low peak -21.38 dBFS
-TAPS,train/p15_u19_am.wav,quiet -41.38 LUFS; low peak -20.15 dBFS; DNSMOS OVRL 2.972
-TAPS,train/p15_u54_am.wav,quiet -40.39 LUFS; low peak -22.83 dBFS
-TAPS,train/p15_u24_am.wav,quiet -41.8 LUFS; low peak -21.92 dBFS
-TAPS,train/p15_u78_am.wav,quiet -41.83 LUFS; low peak -23.77 dBFS
-TAPS,train/p15_u77_am.wav,quiet -41.29 LUFS; low peak -25.02 dBFS; DNSMOS OVRL 2.965
-TAPS,train/p15_u22_am.wav,quiet -41.39 LUFS; low peak -22.83 dBFS
-TAPS,train/p15_u17_am.wav,quiet -40.59 LUFS; low peak -22.46 dBFS
-TAPS,train/p15_u74_am.wav,quiet -40.77 LUFS; low peak -20.96 dBFS
-TAPS,train/p15_u69_am.wav,quiet -42.42 LUFS; low peak -23.7 dBFS
-TAPS,train/p15_u25_am.wav,quiet -43.55 LUFS; low peak -24.74 dBFS; DNSMOS OVRL 2.993
-TAPS,train/p15_u48_am.wav,quiet -40.77 LUFS; low peak -22.55 dBFS
-TAPS,train/p15_u06_am.wav,quiet -38.56 LUFS
-TAPS,train/p15_u71_am.wav,quiet -42.02 LUFS; low peak -24.01 dBFS; DNSMOS OVRL 2.968
-TAPS,train/p15_u72_am.wav,quiet -41.31 LUFS; low peak -24.19 dBFS
-TAPS,train/p15_u86_am.wav,quiet -40.83 LUFS; low peak -22.19 dBFS
-TAPS,train/p15_u75_am.wav,quiet -40.04 LUFS; low peak -20.63 dBFS; DNSMOS BAK 3.609; DNSMOS OVRL 2.855
-TAPS,train/p15_u14_am.wav,quiet -38.8 LUFS
-TAPS,train/p15_u21_am.wav,quiet -40.25 LUFS; low peak -21.86 dBFS
-TAPS,train/p15_u27_am.wav,quiet -39.58 LUFS
-TAPS,train/p15_u82_am.wav,quiet -40.17 LUFS; low peak -21.4 dBFS
-TAPS,train/p15_u95_am.wav,quiet -41.72 LUFS; low peak -22.79 dBFS
-TAPS,train/p15_u87_am.wav,quiet -41.3 LUFS; low peak -22.51 dBFS
-TAPS,train/p15_u51_am.wav,quiet -41.76 LUFS; low peak -23.16 dBFS
-TAPS,train/p15_u67_am.wav,quiet -42.49 LUFS; low peak -25.53 dBFS; DNSMOS OVRL 2.995
-TAPS,train/p15_u84_am.wav,quiet -41.02 LUFS; low peak -21.79 dBFS
-TAPS,train/p15_u52_am.wav,quiet -42.21 LUFS; low peak -23.99 dBFS
-TAPS,train/p15_u37_am.wav,quiet -41.46 LUFS; low peak -23.46 dBFS; DNSMOS OVRL 2.947
-TAPS,train/p15_u70_am.wav,quiet -41.75 LUFS
-TAPS,train/p15_u79_am.wav,quiet -40.35 LUFS; low peak -21.31 dBFS
-TAPS,train/p15_u05_am.wav,quiet -39.51 LUFS; low peak -20.86 dBFS
-TAPS,train/p15_u63_am.wav,quiet -40.85 LUFS; low peak -20.09 dBFS
-TAPS,train/p01_u80_am.wav,low peak -21.45 dBFS
-TAPS,train/p01_u22_am.wav,quiet -38.69 LUFS; low peak -20.27 dBFS; DNSMOS BAK 3.747; DNSMOS OVRL 2.897
-TAPS,train/p01_u53_am.wav,quiet -38.06 LUFS; DNSMOS BAK 3.748; DNSMOS OVRL 2.993
-TAPS,train/p01_u36_am.wav,DNSMOS BAK 3.791; DNSMOS OVRL 2.86
-TAPS,train/p01_u50_am.wav,quiet -39.51 LUFS; low peak -20.83 dBFS
-TAPS,test/p56_u43_am.wav,quiet -38.28 LUFS; low peak -21.07 dBFS
-TAPS,test/p56_u38_am.wav,quiet -38.7 LUFS; low peak -22.05 dBFS; DNSMOS BAK 3.731; DNSMOS OVRL 2.926
-TAPS,test/p56_u29_am.wav,quiet -38.93 LUFS; low peak -22.11 dBFS; DNSMOS BAK 3.624; DNSMOS OVRL 2.87
-TAPS,test/p56_u12_am.wav,quiet -38.22 LUFS; low peak -21.89 dBFS; DNSMOS BAK 3.574; DNSMOS OVRL 2.844
-TAPS,test/p56_u32_am.wav,quiet -38.46 LUFS; low peak -20.51 dBFS; DNSMOS BAK 3.779; DNSMOS OVRL 2.911
-TAPS,test/p56_u57_am.wav,quiet -40.07 LUFS; low peak -22.51 dBFS; DNSMOS BAK 3.691; DNSMOS OVRL 2.945
-TAPS,test/p56_u78_am.wav,quiet -39.12 LUFS; low peak -21.48 dBFS
-TAPS,test/p56_u55_am.wav,quiet -39.13 LUFS; low peak -21.39 dBFS; DNSMOS BAK 3.715
-TAPS,test/p56_u24_am.wav,quiet -40.34 LUFS; DNSMOS BAK 3.737; DNSMOS OVRL 2.76
-TAPS,test/p56_u42_am.wav,quiet -38.43 LUFS
-TAPS,test/p56_u87_am.wav,quiet -38.86 LUFS; low peak -20.72 dBFS
-TAPS,train/p01_u46_am.wav,quiet -39.56 LUFS; DNSMOS OVRL 2.92
-TAPS,train/p01_u05_am.wav,DNSMOS BAK 3.793; DNSMOS OVRL 2.797
-TAPS,train/p06_u22_am.wav,low peak -21.01 dBFS
-TAPS,train/p19_u22_am.wav,low peak -20.06 dBFS; snr 20.6 dB
-TAPS,train/p19_u49_am.wav,low peak -20.83 dBFS
-TAPS,train/p19_u30_am.wav,low peak -21.96 dBFS
-TAPS,train/p19_u07_am.wav,quiet -38.33 LUFS; low peak -22.68 dBFS
-TAPS,train/p19_u61_am.wav,quiet -38.26 LUFS; low peak -21.14 dBFS
-TAPS,train/p19_u50_am.wav,low peak -21.49 dBFS
-TAPS,train/p19_u80_am.wav,low peak -21.2 dBFS
-TAPS,train/p19_u19_am.wav,low peak -20.2 dBFS; snr 21.68 dB
-TAPS,train/p19_u37_am.wav,quiet -38.56 LUFS; low peak -22.12 dBFS
-TAPS,train/p19_u36_am.wav,quiet -38.6 LUFS; low peak -20.79 dBFS
-TAPS,train/p19_u75_am.wav,quiet -38.37 LUFS; low peak -22.81 dBFS; snr 17.97 dB
-TAPS,train/p19_u79_am.wav,quiet -39.26 LUFS; low peak -22.83 dBFS; snr 20.95 dB
-TAPS,train/p19_u48_am.wav,snr 20.95 dB
-TAPS,train/p19_u05_am.wav,snr 21.96 dB
-TAPS,train/p19_u72_am.wav,quiet -38.65 LUFS; low peak -22.36 dBFS
-TAPS,train/p19_u82_am.wav,low peak -21.02 dBFS
-TAPS,train/p19_u34_am.wav,low peak -20.61 dBFS
-TAPS,train/p19_u54_am.wav,low peak -21.39 dBFS
+TAPS,test/p56_u22_am.wav,DNSMOS BAK 3.375; DNSMOS OVRL 2.777
+TAPS,test/p56_u13_am.wav,DNSMOS BAK 3.776; DNSMOS OVRL 2.786
+TAPS,test/p41_u39_am.wav,quiet -40.73 LUFS; low peak -22.33 dBFS
+TAPS,test/p41_u33_am.wav,quiet -40.54 LUFS; low peak -23.32 dBFS
+TAPS,test/p41_u66_am.wav,quiet -41.67 LUFS; low peak -23.99 dBFS
+TAPS,test/p41_u22_am.wav,quiet -40.14 LUFS
+TAPS,test/p41_u05_am.wav,quiet -40.83 LUFS; low peak -23.38 dBFS
+TAPS,test/p41_u06_am.wav,quiet -41.12 LUFS; low peak -23.51 dBFS
+TAPS,test/p41_u42_am.wav,quiet -42.58 LUFS; low peak -24.44 dBFS
+TAPS,test/p41_u30_am.wav,quiet -40.02 LUFS
+TAPS,test/p41_u78_am.wav,quiet -41.5 LUFS; low peak -23.22 dBFS
+TAPS,test/p41_u13_am.wav,quiet -41.13 LUFS; low peak -22.18 dBFS
+TAPS,test/p41_u98_am.wav,quiet -41.33 LUFS; low peak -24.93 dBFS
+TAPS,test/p41_u07_am.wav,quiet -41.29 LUFS; low peak -25.11 dBFS
+TAPS,test/p41_u81_am.wav,quiet -41.87 LUFS; low peak -24.32 dBFS
+TAPS,test/p41_u55_am.wav,quiet -42.3 LUFS; low peak -24.82 dBFS
+TAPS,test/p41_u76_am.wav,quiet -41.75 LUFS; low peak -23.57 dBFS
+TAPS,test/p41_u67_am.wav,quiet -40.86 LUFS
+TAPS,test/p41_u88_am.wav,quiet -40.98 LUFS
+TAPS,test/p41_u16_am.wav,quiet -41.65 LUFS; low peak -23.05 dBFS
+TAPS,test/p41_u18_am.wav,quiet -40.73 LUFS
+TAPS,test/p41_u15_am.wav,quiet -41.26 LUFS; low peak -23.41 dBFS
+TAPS,test/p41_u40_am.wav,quiet -41.19 LUFS; low peak -23.96 dBFS
+TAPS,test/p41_u41_am.wav,quiet -41.09 LUFS
+TAPS,test/p41_u01_am.wav,quiet -40.7 LUFS; low peak -22.27 dBFS
+TAPS,test/p41_u03_am.wav,quiet -41.52 LUFS; low peak -24.76 dBFS
+TAPS,test/p41_u47_am.wav,quiet -40.74 LUFS
+TAPS,test/p41_u87_am.wav,quiet -41.07 LUFS; low peak -23.89 dBFS
+TAPS,test/p41_u86_am.wav,quiet -41.82 LUFS; low peak -22.18 dBFS
+TAPS,test/p41_u44_am.wav,quiet -41.55 LUFS; low peak -22.03 dBFS
+TAPS,test/p41_u12_am.wav,quiet -42.33 LUFS; low peak -24.64 dBFS
+TAPS,test/p41_u56_am.wav,quiet -41.59 LUFS
+TAPS,test/p41_u24_am.wav,low peak -22.59 dBFS
+TAPS,test/p41_u50_am.wav,quiet -40.1 LUFS
+TAPS,test/p41_u64_am.wav,quiet -40.52 LUFS
+TAPS,test/p41_u75_am.wav,quiet -41.97 LUFS; low peak -23.79 dBFS
+TAPS,test/p26_u49_am.wav,quiet -40.04 LUFS; low peak -23.33 dBFS
+TAPS,test/p26_u91_am.wav,low peak -22.18 dBFS
+TAPS,test/p26_u03_am.wav,low peak -23.1 dBFS
+TAPS,test/p26_u93_am.wav,low peak -23.42 dBFS
+TAPS,test/p26_u52_am.wav,low peak -22.58 dBFS
+TAPS,test/p26_u46_am.wav,quiet -40.07 LUFS
+TAPS,test/p26_u22_am.wav,quiet -40.52 LUFS; low peak -22.92 dBFS
+TAPS,test/p26_u88_am.wav,DNSMOS OVRL 2.998
+TAPS,test/p26_u18_am.wav,quiet -40.21 LUFS; low peak -22.8 dBFS
+TAPS,test/p26_u50_am.wav,quiet -40.52 LUFS; low peak -22.51 dBFS
+TAPS,test/p21_u36_am.wav,quiet -40.59 LUFS; low peak -23.83 dBFS
+TAPS,test/p38_u36_am.wav,quiet -40.04 LUFS; low peak -22.24 dBFS
+TAPS,test/p38_u71_am.wav,quiet -41.66 LUFS; low peak -25.98 dBFS
+TAPS,test/p38_u77_am.wav,quiet -41.2 LUFS; low peak -21.44 dBFS
+TAPS,test/p38_u88_am.wav,quiet -40.76 LUFS; low peak -24.79 dBFS
+TAPS,test/p38_u39_am.wav,quiet -40.64 LUFS; low peak -20.46 dBFS
+TAPS,test/p38_u90_am.wav,quiet -42.37 LUFS; low peak -25.18 dBFS
+TAPS,test/p38_u91_am.wav,quiet -41.03 LUFS; low peak -25.31 dBFS
+TAPS,test/p38_u98_am.wav,quiet -41.74 LUFS; low peak -25.26 dBFS
+TAPS,test/p38_u17_am.wav,quiet -41.22 LUFS; low peak -23.18 dBFS
+TAPS,test/p38_u05_am.wav,quiet -42.15 LUFS; low peak -24.98 dBFS
+TAPS,test/p38_u48_am.wav,quiet -39.75 LUFS; low peak -20.94 dBFS
+TAPS,test/p38_u35_am.wav,quiet -39.27 LUFS; low peak -21.45 dBFS
+TAPS,test/p38_u07_am.wav,quiet -42.07 LUFS; low peak -25.91 dBFS
+TAPS,test/p38_u84_am.wav,quiet -41.56 LUFS; low peak -25.85 dBFS
+TAPS,test/p38_u29_am.wav,quiet -39.7 LUFS; low peak -24.52 dBFS
+TAPS,test/p38_u68_am.wav,quiet -40.87 LUFS; low peak -24.12 dBFS
+TAPS,test/p38_u92_am.wav,quiet -40.81 LUFS; low peak -22.76 dBFS
+TAPS,test/p38_u75_am.wav,quiet -40.86 LUFS; low peak -25.49 dBFS
+TAPS,test/p38_u22_am.wav,quiet -40.84 LUFS; low peak -21.07 dBFS
+TAPS,test/p38_u72_am.wav,quiet -40.6 LUFS; low peak -24.9 dBFS
+TAPS,test/p38_u21_am.wav,quiet -41.6 LUFS; low peak -23.84 dBFS
+TAPS,test/p38_u37_am.wav,quiet -39.82 LUFS; low peak -22.16 dBFS
+TAPS,test/p38_u81_am.wav,quiet -42.59 LUFS; low peak -24.17 dBFS
+TAPS,test/p38_u44_am.wav,quiet -40.84 LUFS; low peak -25.31 dBFS
+TAPS,test/p38_u95_am.wav,quiet -39.57 LUFS; low peak -23.82 dBFS
+TAPS,test/p38_u25_am.wav,quiet -40.36 LUFS; low peak -23.54 dBFS
+TAPS,test/p38_u67_am.wav,quiet -41.45 LUFS; low peak -23.55 dBFS
+TAPS,test/p38_u73_am.wav,quiet -40.82 LUFS; low peak -23.02 dBFS
+TAPS,test/p38_u94_am.wav,quiet -42.02 LUFS; low peak -22.78 dBFS
+TAPS,test/p38_u66_am.wav,quiet -40.77 LUFS; low peak -23.7 dBFS
+TAPS,test/p21_u24_am.wav,quiet -40.71 LUFS; low peak -22.87 dBFS
+TAPS,test/p21_u12_am.wav,quiet -38.25 LUFS
+TAPS,test/p21_u37_am.wav,quiet -40.71 LUFS; low peak -23.49 dBFS
+TAPS,test/p21_u73_am.wav,quiet -38.15 LUFS
+TAPS,test/p21_u55_am.wav,quiet -39.9 LUFS; low peak -20.62 dBFS
+TAPS,test/p21_u74_am.wav,quiet -39.62 LUFS
+TAPS,test/p21_u86_am.wav,quiet -41.13 LUFS; low peak -23.32 dBFS
+TAPS,test/p21_u15_am.wav,quiet -40.64 LUFS; low peak -25.69 dBFS
+TAPS,test/p21_u56_am.wav,quiet -39.35 LUFS; low peak -20.59 dBFS
+TAPS,test/p21_u85_am.wav,quiet -40.03 LUFS; low peak -20.93 dBFS
+TAPS,test/p21_u67_am.wav,quiet -39.62 LUFS; low peak -22.74 dBFS
+TAPS,test/p21_u11_am.wav,quiet -40.19 LUFS; low peak -21.24 dBFS
+TAPS,test/p21_u70_am.wav,quiet -40.23 LUFS; low peak -21.58 dBFS
+TAPS,test/p21_u89_am.wav,quiet -39.35 LUFS; low peak -23.23 dBFS; snr 21.55 dB
+TAPS,test/p21_u68_am.wav,quiet -39.5 LUFS; low peak -20.86 dBFS
+TAPS,test/p21_u28_am.wav,quiet -40.27 LUFS
+TAPS,test/p21_u39_am.wav,quiet -42.0 LUFS; low peak -25.45 dBFS
+TAPS,test/p21_u05_am.wav,quiet -38.94 LUFS; low peak -20.57 dBFS; snr 19.62 dB
+TAPS,test/p21_u13_am.wav,quiet -38.99 LUFS; low peak -23.37 dBFS
+TAPS,test/p21_u27_am.wav,quiet -40.41 LUFS
+TAPS,test/p21_u90_am.wav,quiet -40.95 LUFS; low peak -25.34 dBFS
+TAPS,test/p21_u57_am.wav,quiet -40.28 LUFS; low peak -24.08 dBFS
+TAPS,test/p21_u50_am.wav,quiet -40.22 LUFS; low peak -20.68 dBFS
+TAPS,test/p21_u09_am.wav,quiet -38.92 LUFS; low peak -21.29 dBFS
+TAPS,test/p21_u18_am.wav,quiet -41.65 LUFS; low peak -23.54 dBFS
+TAPS,test/p21_u60_am.wav,quiet -40.67 LUFS; low peak -23.95 dBFS
+TAPS,test/p21_u22_am.wav,quiet -39.56 LUFS; low peak -24.84 dBFS
+TAPS,test/p21_u19_am.wav,quiet -39.47 LUFS
+TAPS,test/p21_u47_am.wav,quiet -41.76 LUFS; low peak -25.47 dBFS; snr 20.99 dB
+TAPS,test/p21_u26_am.wav,quiet -39.54 LUFS; snr 20.72 dB
+TAPS,test/p21_u30_am.wav,quiet -39.82 LUFS; low peak -22.94 dBFS
+TAPS,test/p21_u31_am.wav,quiet -40.92 LUFS; low peak -24.72 dBFS; snr 18.91 dB
+TAPS,test/p21_u75_am.wav,quiet -39.04 LUFS
+TAPS,test/p21_u79_am.wav,quiet -40.29 LUFS; low peak -23.79 dBFS
+TAPS,test/p21_u33_am.wav,quiet -40.35 LUFS; low peak -26.01 dBFS; snr 19.85 dB
+TAPS,test/p21_u45_am.wav,quiet -40.85 LUFS; low peak -23.98 dBFS
+TAPS,test/p21_u58_am.wav,quiet -40.37 LUFS; low peak -23.69 dBFS
+TAPS,test/p21_u21_am.wav,quiet -39.27 LUFS; low peak -21.04 dBFS
+TAPS,test/p21_u23_am.wav,quiet -41.97 LUFS; low peak -25.24 dBFS
+TAPS,test/p04_u93_am.wav,quiet -40.47 LUFS; low peak -24.15 dBFS
+TAPS,test/p04_u50_am.wav,quiet -41.02 LUFS; low peak -21.47 dBFS
+TAPS,test/p04_u42_am.wav,quiet -40.78 LUFS; low peak -22.86 dBFS
+TAPS,test/p04_u66_am.wav,quiet -40.27 LUFS; low peak -20.03 dBFS
+TAPS,test/p04_u92_am.wav,quiet -39.92 LUFS; low peak -20.1 dBFS
+TAPS,test/p04_u94_am.wav,quiet -39.59 LUFS
+TAPS,test/p04_u35_am.wav,quiet -42.08 LUFS; low peak -22.55 dBFS
+TAPS,test/p04_u71_am.wav,quiet -40.07 LUFS
+TAPS,test/p04_u72_am.wav,quiet -40.69 LUFS; low peak -22.57 dBFS
+TAPS,test/p04_u31_am.wav,quiet -41.72 LUFS; low peak -23.79 dBFS
+TAPS,test/p04_u95_am.wav,quiet -41.06 LUFS; low peak -21.75 dBFS
+TAPS,test/p04_u44_am.wav,quiet -41.27 LUFS
+TAPS,test/p04_u80_am.wav,quiet -40.33 LUFS; low peak -21.91 dBFS
+TAPS,test/p04_u04_am.wav,quiet -40.45 LUFS
+TAPS,test/p04_u98_am.wav,quiet -40.04 LUFS; low peak -20.99 dBFS
+TAPS,test/p04_u67_am.wav,quiet -40.05 LUFS; low peak -22.45 dBFS
+TAPS,test/p04_u99_am.wav,quiet -39.31 LUFS; low peak -22.78 dBFS
+TAPS,test/p04_u23_am.wav,quiet -41.64 LUFS; low peak -22.87 dBFS
+TAPS,test/p04_u47_am.wav,quiet -39.75 LUFS
+TAPS,test/p04_u68_am.wav,quiet -40.3 LUFS; low peak -20.97 dBFS
+TAPS,test/p04_u54_am.wav,quiet -41.08 LUFS; low peak -22.47 dBFS
+TAPS,test/p04_u33_am.wav,quiet -41.75 LUFS; low peak -22.36 dBFS
+TAPS,test/p04_u69_am.wav,quiet -40.15 LUFS; low peak -23.81 dBFS
+TAPS,test/p04_u05_am.wav,quiet -41.22 LUFS; low peak -24.37 dBFS
+TAPS,test/p04_u52_am.wav,quiet -39.75 LUFS
+TAPS,test/p04_u00_am.wav,quiet -42.79 LUFS; low peak -22.33 dBFS
+TAPS,test/p04_u24_am.wav,quiet -40.2 LUFS; low peak -20.37 dBFS
+TAPS,test/p04_u70_am.wav,quiet -40.64 LUFS
+TAPS,test/p04_u25_am.wav,quiet -41.76 LUFS; low peak -21.28 dBFS
 FLEURS,1911/7368429229367809282.wav,quiet -34.77 LUFS; low peak -18.6 dBFS; stationary noise -29.6 dB
 FLEURS,1772/14960649607122274568.wav,low peak -16.4 dBFS
 FLEURS,1828/9863712155123694675.wav,quiet -34.3 LUFS; stationary noise -28.8 dB

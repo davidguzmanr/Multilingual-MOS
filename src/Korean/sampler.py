@@ -6,7 +6,8 @@ Quality gates (skip, never modify): level, silence, stationary noise, DNSMOS P.8
 Third domain: TAPS, the Throat and Acoustic Paired Speech dataset (POSTECH, yskim3271/Throat_and_Acoustic_Pairing_Speech_Dataset,
 CC BY 4.0; local copy from listening-study/tools/download_taps.py): 60 native speakers (30 f / 30 m) each reading the same 100 news
 sentences of 2022 into a throat microphone and an acoustic microphone 30 cm away in a semi-soundproof room. Only the acoustic
-channel (16 kHz, 24-bit) is used. 100 sentences in total, 60 readings each, so one clip per sentence is enforced at pick time and
+channel (16 kHz, 24-bit) is used, and only the test split (10 speakers: p24, p26, p32, p41, p56 female) is sampled, as for FLEURS.
+100 sentences in total, 60 readings each, so one clip per sentence is enforced at pick time and
 the sentences without digits or Latin letters (about 36) are the whole pool. The `text` column is used as written (trailing space
 stripped); `normalized_text` spells numbers out and drops punctuation and is not used.
 Run AFTER the reference voices (their speakers and sentences are excluded from the Common Voice picks). Common Voice ko has 23
@@ -37,7 +38,10 @@ QUALITY = dict(min_loudness_lufs=-30.0, min_peak_dbfs=-12.0,
                max_cer_plain=0.30)                               # ASR text match, omniASR_LLM_1B_v2, CER over characters
 ASR_PYTHON = "/home/mila/g/guzmand/scratch/.conda/envs/Multilingual-MOS-asr/bin/python"
 QUALITY_OVERRIDES = {"FLEURS": dict(min_loudness_lufs=-34.0, min_peak_dbfs=-16.0, max_band_floor_db=-30.0),
-                     "TAPS": dict(min_loudness_lufs=-38.0, min_peak_dbfs=-20.0)}
+                     "TAPS": dict(min_loudness_lufs=-38.0, min_peak_dbfs=-20.0),
+                     # TAPS test women (p24, p26, p32, p41, p56) are quieter still (median -39 to -43 LUFS, otherwise clean: BAK 4.0-4.2);
+                     # at -38 LUFS only p24 and p56 pass, so female clips get -40 LUFS / -22 dBFS to reach a third speaker.
+                     "TAPS/female": dict(min_loudness_lufs=-40.0, min_peak_dbfs=-22.0)}
 # TAPS (all 2,111 clean clips measured 2026-11-30) is recorded uniformly quiet by its MEMS microphone 30 cm from the speaker: median
 # -40 LUFS for the women and -37 for the men, peaks -22/-19 dBFS, while SNR (~31 dB), DNSMOS BAK (4.0-4.2) and OVRL (3.1-3.3) are
 # fine. With the default level gates only 12 male clips from 3 speakers pass; at -38 LUFS / -20 dBFS, 619 clips from 41 speakers
@@ -50,6 +54,7 @@ QUALITY_OVERRIDES = {"FLEURS": dict(min_loudness_lufs=-34.0, min_peak_dbfs=-16.0
 N_TAPS, N_FLEURS, N_COMMON_VOICE = 12, 11, 11            # 34 sentences for 9 systems
 TAPS_DIR = f"{REPO}/data/TAPS"                           # data/{train,dev,test}-*.parquet
 TAPS_SPEAKERS_PER_GENDER = 3                             # 12 sentences over up to 3 female + 3 male speakers
+TAPS_SPLITS = ("test",)                                  # ground truth from the test split only (10 speakers, 1,000 utterances), as for FLEURS
 FLEURS_CONFIG = "ko_kr"                                  # FLEURS ko test: 270 sentences, 263 male + 119 female readings
 CV_DOMAIN = {"sentence-collector": "literature"}         # Korean fiction in the public domain; 1,703 of the 1,773 validated clips
 CV_SPEAKERS_PER_GENDER, CV_MIN_CHARS, CV_MAX_CHARS = 3, 15, 80   # CV ko: 23 female / 29 male / 70 untagged speakers
@@ -228,7 +233,7 @@ _taps_audio_cache = {}                                            # (shard, row 
 
 
 def taps_index():
-    """One row per TAPS utterance (all three splits): metadata columns plus shard / row group / index for the audio."""
+    """One row per TAPS utterance (all three splits; sample_taps keeps TAPS_SPLITS): metadata columns plus shard / row group / index for the audio."""
     frames = []
     for f in sorted(glob.glob(f"{TAPS_DIR}/data/*.parquet")):
         pf = pq.ParquetFile(f)
@@ -249,12 +254,12 @@ def taps_audio(row):
 
 
 def sample_taps(n):
-    """TAPS: 100 news sentences read by 60 speakers; one clip per sentence, spread over speakers of each gender."""
+    """TAPS test split: 100 news sentences read by 10 speakers; one clip per sentence, spread over speakers of each gender."""
     df = taps_index()
     df = df.assign(text=df.text.str.strip(), duration_s=df.duration.astype(float), speaker_id="taps-" + df.speaker_id.astype(str),
                    gender=df.gender.str.lower(), age="", domain="news", source="TAPS " + df.split + " (acoustic microphone)",
                    orig_id=df.split + "/" + df.speaker_id.astype(str) + "_" + df.sentence_id.astype(str) + "_am.wav")   # TAPS file name, e.g. train/p59_u00_am.wav
-    df = df[df.duration_s.between(MIN_S, MAX_S) & df.text.map(text_ok) & df.text.map(looks_complete)]
+    df = df[df.split.isin(TAPS_SPLITS) & df.duration_s.between(MIN_S, MAX_S) & df.text.map(text_ok) & df.text.map(looks_complete)]
     df = df[~df.orig_id.isin(excluded()) & ~df.text.isin(excluded())]
     print(f"   TAPS: {len(df)} candidate clips of {df.sentence_id.nunique()} sentences from {df.speaker_id.nunique()} speakers ({df.gender.value_counts().to_dict()})")
     picks = with_asr(lambda: gender_balanced(df[~df.orig_id.isin(_asr_bad)], n, "speaker_id", TAPS_SPEAKERS_PER_GENDER, taps_audio, "TAPS"), taps_audio, "TAPS")
