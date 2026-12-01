@@ -24,10 +24,10 @@ RELAX = [dict(), dict(max_edge_silence_s=1.5, max_total_edge_s=2.5), dict(max_ed
          dict(max_edge_silence_s=1.5, max_total_edge_s=2.5, min_loudness_lufs=-28.0, min_peak_dbfs=-14.0, min_dnsmos_bak=3.8, min_dnsmos_ovrl=3.0, max_band_floor_db=-35.0),
          dict(max_edge_silence_s=2.5, max_total_edge_s=4.0, min_loudness_lufs=-28.0, min_peak_dbfs=-14.0, min_dnsmos_bak=3.8, min_dnsmos_ovrl=3.0, max_band_floor_db=-35.0,
               min_speech_ratio=0.3)]                                                   # last resort: studio clips padded with silence (WaxalNLP)
-MAX_CER, MIN_CHARS, CANDIDATES_PER_GENDER = 0.10, 40, 8
+MAX_CER, CANDIDATES_PER_GENDER = 0.10, 8
 NO_DIGITS = lambda s: not any(ch.isdigit() for ch in str(s))      # reference transcripts without numbers, like the ground truth
 NO_ACRONYMS = lambda s: not __import__('re').search(r"\b[A-Z]{2,}\b|\b(?:[A-Z]\.){2,}", str(s))
-ALLOWED_PUNCT = set(".,;:!?'’‘\"“”«»-–—()")
+ALLOWED_PUNCT = set(".,;:!?'’‘\"“”«»-–—()।॥。、「」『』！？・（）〜…―：；")   # danda for Devanagari, Japanese punctuation
 NO_SYMBOLS = lambda s: all(__import__('unicodedata').category(ch)[0] in "LM" or ch.isspace() or ch in ALLOWED_PUNCT for ch in str(s))
 COLUMNS = ["ref_id", "language", "lang_code", "dataset", "source", "speaker_id", "gender", "age", "text", "duration_s", "sample_rate", "orig_id",
            "audio_path", "asr_hyp", "cer", "cer_plain", "relaxed", "trimmed"] + METRIC_COLUMNS + DNSMOS_COLUMNS
@@ -48,12 +48,19 @@ ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 ap.add_argument("--language", required=True, choices=sorted(LANG_CODES)); ap.add_argument("--per-gender", type=int, default=2)
 ap.add_argument("--min-s", type=float, default=5.0); ap.add_argument("--max-s", type=float, default=10.0); ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--relax", action="store_true", help="allow the stepwise relaxation ladder when a gender cannot be filled (off: stop at fewer references)")
+ap.add_argument("--gate", action="append", default=[], metavar="KEY=VALUE", help="tighten (or set) one STRICT gate for this run, e.g. --gate min_speech_ratio=0.7 "
+                "--gate min_dnsmos_ovrl=3.2; a gate given here is pinned and never relaxed by the ladder")
+ap.add_argument("--min-chars", type=int, default=40, help="shortest transcript accepted (characters); 40 for Latin/Devanagari scripts, ~20 for Japanese")
+ap.add_argument("--cv-sources", default="", help="comma-separated Common Voice sentence sources to draw from (default: all), e.g. sentence-collector")
 ap.add_argument("--exclude-speakers", default="", help="comma-separated speaker ids kept out of the references (e.g. the only large female speaker, reserved for the ground truth)")
 ap.add_argument("--waxal-per-gender", type=int, default=0, help="fill this many slots per gender from WaxalNLP studio speakers first (rest from Common Voice)")
 ap.add_argument("--waxal-allow-gt", action="store_true", help="let WaxalNLP references come from speakers who also narrate ground-truth clips (never the same sentences)")
 ap.add_argument("--waxal-trimmed-extra", choices=["female", "male"], help="append one extra WaxalNLP reference of this gender with leading/trailing silence TRIMMED "
                 "(reference audio only, never ground truth); the silence rules are then applied to the trimmed clip")
 args = ap.parse_args(); lang, code = args.language, LANG_CODES[args.language]
+PINNED = {k: float(v) for k, v in (g.split("=", 1) for g in args.gate)}         # --gate overrides, applied on top of STRICT and every RELAX step
+if PINNED: print(f"pinned gates: {PINNED}")
+MIN_CHARS = args.min_chars; CV_SOURCES = set(filter(None, args.cv_sources.split(",")))
 out = f"{REPO}/audios/{lang}/reference-voices"; os.makedirs(out, exist_ok=True)
 gt_path = f"{REPO}/audios/{lang}/ground-truth/metadata.csv"                 # optional: only used by the WaxalNLP options
 gt = pd.read_csv(gt_path, dtype=str) if os.path.exists(gt_path) else pd.DataFrame(columns=["speaker_id", "text"])
@@ -81,7 +88,8 @@ if d:
     v = v.merge(s, on="sentence_id", how="left").merge(dur, on="path", how="left")
     v["duration_s"] = v.ms.astype(float) / 1000; v["gender"] = v.gender.map({"female_feminine": "female", "male_masculine": "male"}); v["speaker_id"] = v.client_id.str[:12]
     v = v[v.gender.notna() & v.duration_s.between(args.min_s, args.max_s) & (v.up_votes.astype(int) >= 2) & (v.down_votes.astype(int) == 0)
-          & (v.sentence.str.strip().str.len() >= MIN_CHARS) & v.sentence.map(NO_DIGITS) & v.sentence.map(NO_ACRONYMS) & v.sentence.map(NO_SYMBOLS) & ~v.speaker_id.isin(set(filter(None, args.exclude_speakers.split(","))))]   # references come first; the sampler avoids them
+          & (v.sentence.str.strip().str.len() >= MIN_CHARS) & v.sentence.map(NO_DIGITS) & v.sentence.map(NO_ACRONYMS) & v.sentence.map(NO_SYMBOLS) & ~v.speaker_id.isin(set(filter(None, args.exclude_speakers.split(","))))   # references come first; the sampler avoids them
+          & (v.source.isin(CV_SOURCES) if CV_SOURCES else True)]
     for r in v.itertuples():
         cands.append(dict(dataset="Common Voice", source=f"Common Voice: {r.source}", speaker_id=r.speaker_id, gender=r.gender, age=r.age if isinstance(r.age, str) else "",
                           text=r.sentence.strip(), duration_s=r.duration_s, orig_id=r.path, audio=f"{d}/clips/{r.path}"))
@@ -115,7 +123,7 @@ def pick(pool, n, chosen, label):
     """Fill up to n slots from pool (distinct speakers, cleanest clip per speaker, ASR-verified), relaxing the gates step by step."""
     for level, relax in enumerate(RELAX if args.relax else RELAX[:1]):
         if len(chosen) >= n: break
-        gates = {**STRICT, **relax}; good = []                      # measure lazily until enough candidates pass, best clip per speaker
+        gates = {**STRICT, **relax, **PINNED}; good = []            # measure lazily until enough candidates pass, best clip per speaker
         taken = {c["speaker_id"] for c in chosen}                    # one clip per speaker: never re-pick a speaker chosen at a stricter level
         for r in pool[~pool.speaker_id.isin(taken)].itertuples():
             m = metrics(r.dataset, r.orig_id, r.audio)
@@ -141,7 +149,7 @@ if args.waxal_trimmed_extra:                                        # extra stud
         if not args.min_s <= after <= args.max_s: continue
         m = {**measure(trimmed_bytes), **dn.score(trimmed_bytes)}
         for level, relax in enumerate(RELAX):
-            if passes(m, {**STRICT, **relax})[0]: good.append({**r._asdict(), **m, "audio": trimmed_bytes, "trimmed": f"{before} s -> {after} s", "relaxed": "; ".join(f"{k}={v}" for k, v in relax.items())}); break
+            if passes(m, {**STRICT, **relax, **PINNED})[0]: good.append({**r._asdict(), **m, "audio": trimmed_bytes, "trimmed": f"{before} s -> {after} s", "relaxed": "; ".join(f"{k}={v}" for k, v in relax.items())}); break
     if good:
         best = pd.DataFrame(good).sort_values("dnsmos_ovrl", ascending=False).drop_duplicates("speaker_id")
         res = asr(best.to_dict("records"))

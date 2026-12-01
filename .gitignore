@@ -234,6 +234,11 @@ data/Common-Voice/
 # Slurm job output logs
 jobs/**/*.out
 data/FLEURS/
+data/IndicVoices-R/
+data/FOSD/
+data/Kokoro/
+data/TAPS/
+data/INDspeech/
 data/Open-Bible/
 # ground-truth and TTS audio live on Hugging Face, only metadata CSVs are tracked
 audios/**/*.wav

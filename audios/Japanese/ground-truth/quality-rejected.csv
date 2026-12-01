@@ -1,0 +1,128 @@
+dataset,orig_id,why
+Kokoro,wavs/kokoro-by-soseki-natsume-02652.flac,DNSMOS OVRL 2.975
+Kokoro,wavs/kokoro-by-soseki-natsume-02745.flac,text mismatch: CER 0.56 (名 も ない 人 何 も し て い ない 人 それ が どこ に 価値 を もっ て いる だろう)
+Kokoro,wavs/eijitsu-syohin-by-soseki-natsume-01321.flac,text mismatch: CER 0.55 (こうり の 底 から ほわし ばんり の かい た 小さい じく を 出し て 壁 へ かけ た)
+Kokoro,wavs/kokoro-by-soseki-natsume-02575.flac,text mismatch: CER 0.62 (何事 も 知ら ない 私 たち は この 突然 な 言葉 に 驚ろかさ れ た)
+Kokoro,wavs/inakakyoshi-by-katai-tayama-02894.flac,text mismatch: CER 0.36 (寄宿者のくらいランプの光の下で 繰り返し繰り返し読んだ事などが書いてある)
+Kokoro,wavs/botchan-by-soseki-natsume-2-00028.flac,text mismatch: CER 0.68 (その 時 勘太郎 は 逃げ みち を 失っ て 一生 懸命 に 飛びかかっ て 来 た)
+Kokoro,wavs/kokoro-by-soseki-natsume-03197.flac,text mismatch: CER 0.46 (父 は 一口 に いう と まあ マン オフ ミ ンズ と で も 評し たら いい の でしょう)
+Kokoro,wavs/kokoro-by-soseki-natsume-04206.flac,text mismatch: CER 0.55 (その 代り 実家 の 方 で も 構わ ない から これ から は 勝手 に しろ と いう の で)
+Kokoro,wavs/inakakyoshi-by-katai-tayama-00276.flac,text mismatch: CER 0.62 (万事 すべて 丸く 云っ て い ます から 始め て 来 た 方 に も 勤め いい です)
+Kokoro,wavs/eijitsu-syohin-by-soseki-natsume-01064.flac,text mismatch: CER 0.52 (なるほど 眺め て いる と すすけ た うち に ふるち の よう な 大きな 模様 が ある)
+Kokoro,wavs/kokoro-by-soseki-natsume-05832.flac,text mismatch: CER 0.31 (平生に変らない ⁇ 服がりの濃い紙の毛を しばらく眺めていました)
+Kokoro,wavs/inakakyoshi-by-katai-tayama-03770.flac,text mismatch: CER 0.65 (長 火鉢 の 落し は ぶりき で 近在 で でき た 安い 鉄瓶 が かかっ て いる)
+Kokoro,wavs/eijitsu-syohin-by-soseki-natsume-00549.flac,text mismatch: CER 0.64 (魚 の 骨 を 食べ させる と はくん です と 説明 する から じゃ 食わ せ ん が 好い )
+Kokoro,wavs/inakakyoshi-by-katai-tayama-00873.flac,text mismatch: CER 0.54 (隣 の 教室 から は 女 教員 の 細く とがっ た 声 が 聞こえ 出し た)
+FLEURS,1728/8374524168697212500.wav,quiet -60.04 LUFS; low peak -39.93 dBFS; stationary noise -34.4 dB; DNSMOS OVRL 2.717
+FLEURS,1731/10203675650837159328.wav,quiet -58.54 LUFS; low peak -40.56 dBFS; DNSMOS OVRL 2.628
+FLEURS,1803/16539857400725720083.wav,quiet -61.43 LUFS; low peak -42.89 dBFS; stationary noise -32.6 dB; DNSMOS OVRL 2.565
+FLEURS,1801/10993407044765711136.wav,quiet -60.12 LUFS; low peak -36.88 dBFS; DNSMOS OVRL 2.392
+FLEURS,1909/16575723355624383252.wav,quiet -62.89 LUFS; low peak -44.6 dBFS; stationary noise -29.7 dB; DNSMOS OVRL 2.446
+FLEURS,1861/10772833950120547925.wav,quiet -61.49 LUFS; low peak -43.23 dBFS; stationary noise -28.6 dB; DNSMOS OVRL 2.395
+FLEURS,1878/4260128060364880133.wav,quiet -60.24 LUFS; low peak -41.01 dBFS; stationary noise -33.8 dB; DNSMOS OVRL 2.465
+FLEURS,1858/1414670666625799534.wav,quiet -63.3 LUFS; low peak -45.29 dBFS; stationary noise -30.1 dB; DNSMOS OVRL 2.096
+FLEURS,1849/8750301818867079175.wav,quiet -60.37 LUFS; low peak -40.36 dBFS; stationary noise -32.3 dB; DNSMOS OVRL 2.159
+FLEURS,1819/2613268964981924516.wav,quiet -62.36 LUFS; low peak -42.47 dBFS; stationary noise -27.5 dB; DNSMOS OVRL 2.427
+FLEURS,1714/3563562150682074308.wav,quiet -61.08 LUFS; low peak -40.45 dBFS; stationary noise -30.4 dB; DNSMOS OVRL 2.281
+FLEURS,1941/3912819939734127503.wav,quiet -62.23 LUFS; low peak -43.79 dBFS; stationary noise -29.7 dB; DNSMOS OVRL 2.466
+FLEURS,1825/10969509778910365671.wav,quiet -63.38 LUFS; low peak -44.77 dBFS; stationary noise -28.0 dB; DNSMOS OVRL 2.312
+FLEURS,1889/8667774496344331085.wav,quiet -62.3 LUFS; low peak -44.2 dBFS; stationary noise -32.1 dB; DNSMOS OVRL 2.116
+FLEURS,1897/11636615039844729151.wav,quiet -63.26 LUFS; low peak -41.88 dBFS; stationary noise -27.8 dB; DNSMOS OVRL 2.457
+FLEURS,1778/3572531014701918431.wav,quiet -60.2 LUFS; low peak -42.6 dBFS; DNSMOS OVRL 2.393
+FLEURS,1943/11160903593055178935.wav,quiet -62.39 LUFS; low peak -42.39 dBFS; stationary noise -30.4 dB; DNSMOS OVRL 2.365
+FLEURS,1991/9834871694265079168.wav,quiet -62.22 LUFS; low peak -45.36 dBFS; stationary noise -31.6 dB; DNSMOS OVRL 2.46
+FLEURS,1867/14420715818809367857.wav,quiet -62.04 LUFS; low peak -42.55 dBFS; stationary noise -30.2 dB; DNSMOS OVRL 2.148
+FLEURS,1781/6583787044246579853.wav,quiet -60.34 LUFS; low peak -39.84 dBFS; stationary noise -33.0 dB; DNSMOS OVRL 2.614
+FLEURS,1984/17416616907086415885.wav,quiet -60.79 LUFS; low peak -42.08 dBFS; stationary noise -29.2 dB; DNSMOS OVRL 2.194
+FLEURS,1911/10710420115318518641.wav,snr 16.72 dB; noise floor -34.49 dBFS; stationary noise -17.3 dB; DNSMOS BAK 2.781; DNSMOS OVRL 2.616
+FLEURS,1761/4694539169481202815.wav,snr 11.54 dB; noise floor -33.16 dBFS; stationary noise -19.1 dB; DNSMOS BAK 1.922; DNSMOS OVRL 1.884
+FLEURS,1939/13832602142045220385.wav,snr 10.76 dB; noise floor -31.73 dBFS; stationary noise -20.3 dB; DNSMOS BAK 2.024; DNSMOS OVRL 2.036
+FLEURS,1677/9552781918205264174.wav,snr 8.76 dB; noise floor -31.84 dBFS; stationary noise -20.3 dB; DNSMOS BAK 1.205; DNSMOS OVRL 1.251
+FLEURS,1910/9093374684699306939.wav,stationary noise -34.3 dB; DNSMOS BAK 3.212; DNSMOS OVRL 2.915
+FLEURS,1992/7514303378880038725.wav,DNSMOS BAK 3.717
+FLEURS,1719/2302499882394559724.wav,stationary noise -32.8 dB; DNSMOS BAK 3.779
+FLEURS,1841/14023727190803477079.wav,snr 11.23 dB; noise floor -31.87 dBFS; stationary noise -20.1 dB; DNSMOS BAK 1.897; DNSMOS OVRL 1.995
+FLEURS,1777/4724475072358881498.wav,snr 9.94 dB; noise floor -31.11 dBFS; stationary noise -19.9 dB; DNSMOS BAK 2.131; DNSMOS OVRL 2.19
+FLEURS,1900/13662831272253167314.wav,DNSMOS BAK 3.62
+FLEURS,1737/16127451820315191200.wav,snr 9.99 dB; noise floor -31.71 dBFS; stationary noise -21.0 dB; DNSMOS BAK 2.325; DNSMOS OVRL 2.303
+FLEURS,1882/2160308608764523945.wav,noise floor -47.41 dBFS; DNSMOS BAK 3.765
+FLEURS,1965/18038257695359132191.wav,snr 9.84 dB; noise floor -33.41 dBFS; stationary noise -19.3 dB; DNSMOS BAK 2.209; DNSMOS OVRL 2.13
+FLEURS,1780/4472570202638910136.wav,stationary noise -34.0 dB; DNSMOS BAK 3.644
+FLEURS,1739/14866963151409489765.wav,snr 8.64 dB; noise floor -32.12 dBFS; stationary noise -21.2 dB; DNSMOS BAK 1.989; DNSMOS OVRL 2.033
+FLEURS,1796/9370638671256700832.wav,snr 11.39 dB; noise floor -31.07 dBFS; stationary noise -19.5 dB; DNSMOS BAK 1.818; DNSMOS OVRL 1.997
+FLEURS,1845/18102553232055156826.wav,DNSMOS BAK 3.676
+FLEURS,1959/11277998077872294009.wav,DNSMOS BAK 3.673
+FLEURS,1853/11839084987799465654.wav,snr 13.32 dB; noise floor -32.3 dBFS; stationary noise -21.0 dB; DNSMOS BAK 2.217; DNSMOS OVRL 2.266
+FLEURS,1818/9189089425724885783.wav,DNSMOS BAK 3.774
+FLEURS,1880/5456444121865984118.wav,snr 9.67 dB; noise floor -31.88 dBFS; stationary noise -19.3 dB; DNSMOS BAK 2.029; DNSMOS OVRL 2.046
+FLEURS,1741/8683099911166631378.wav,snr 10.34 dB; noise floor -33.17 dBFS; stationary noise -18.4 dB; DNSMOS BAK 2.215; DNSMOS OVRL 2.181
+FLEURS,1902/16208090300196701546.wav,snr 11.77 dB; noise floor -33.32 dBFS; stationary noise -19.2 dB; DNSMOS BAK 2.238; DNSMOS OVRL 2.161
+FLEURS,1768/2190102230471693968.wav,snr 9.64 dB; noise floor -31.61 dBFS; stationary noise -19.6 dB; DNSMOS BAK 2.032; DNSMOS OVRL 2.121
+FLEURS,1938/16253951775906583597.wav,snr 9.2 dB; noise floor -31.87 dBFS; stationary noise -20.1 dB; DNSMOS BAK 1.861; DNSMOS OVRL 1.858
+FLEURS,1974/12064562665267010570.wav,DNSMOS BAK 3.028; DNSMOS OVRL 2.73
+FLEURS,1810/1172545540728635150.wav,snr 16.78 dB; noise floor -34.66 dBFS; stationary noise -17.2 dB; DNSMOS BAK 2.25; DNSMOS OVRL 2.253
+FLEURS,1926/18339006876811643970.wav,DNSMOS BAK 3.714
+FLEURS,1888/13057762779460571845.wav,DNSMOS BAK 3.79
+FLEURS,1797/16000485460305120226.wav,DNSMOS BAK 3.795
+FLEURS,1851/4833285902823012936.wav,snr 11.93 dB; noise floor -31.94 dBFS; stationary noise -20.2 dB; DNSMOS BAK 1.893; DNSMOS OVRL 1.852
+FLEURS,1843/862864131395784362.wav,snr 8.06 dB; noise floor -30.16 dBFS; stationary noise -21.5 dB; DNSMOS BAK 1.901; DNSMOS OVRL 1.924
+FLEURS,1826/7720223547505780830.wav,noise floor -46.77 dBFS
+FLEURS,1775/2756191960065248745.wav,snr 18.43 dB; noise floor -35.03 dBFS; stationary noise -18.3 dB; DNSMOS BAK 2.747; DNSMOS OVRL 2.651
+FLEURS,1881/5447149132150519826.wav,snr 12.44 dB; noise floor -33.09 dBFS; stationary noise -18.6 dB; DNSMOS BAK 2.244; DNSMOS OVRL 2.251
+FLEURS,1953/6799480916544934253.wav,snr 12.38 dB; noise floor -33.51 dBFS; stationary noise -19.2 dB; DNSMOS BAK 2.326; DNSMOS OVRL 2.206
+FLEURS,1688/18279972750632495085.wav,noise floor -47.72 dBFS; DNSMOS BAK 3.691
+FLEURS,1935/13842683307311890065.wav,snr 11.51 dB; noise floor -33.39 dBFS; stationary noise -19.6 dB; DNSMOS BAK 2.098; DNSMOS OVRL 2.102
+Common Voice,common_voice_ja_37064685.mp3,lead silence 1.55 s; edge silence total 2.04 s; speech ratio 0.409; DNSMOS OVRL 2.983
+Common Voice,common_voice_ja_37112592.mp3,trail silence 1.27 s; edge silence total 1.71 s
+Common Voice,common_voice_ja_37129913.mp3,lead silence 1.66 s; edge silence total 2.16 s; speech ratio 0.431
+Common Voice,common_voice_ja_37129314.mp3,lead silence 1.49 s; trail silence 1.61 s; edge silence total 3.10 s; speech ratio 0.395
+Common Voice,common_voice_ja_27667067.mp3,edge silence total 1.72 s
+Common Voice,common_voice_ja_36971802.mp3,DNSMOS BAK 3.671
+Common Voice,common_voice_ja_36939773.mp3,low peak -12.87 dBFS; lead silence 1.62 s; trail silence 1.15 s; edge silence total 2.77 s
+Common Voice,common_voice_ja_37122728.mp3,low peak -13.09 dBFS; lead silence 1.4 s; trail silence 1.6 s; edge silence total 3.00 s
+Common Voice,common_voice_ja_37153481.mp3,low peak -16.15 dBFS; lead silence 1.7 s; trail silence 1.76 s; edge silence total 3.46 s; speech ratio 0.371
+Common Voice,common_voice_ja_36957909.mp3,trail silence 1.36 s; edge silence total 2.36 s
+Common Voice,common_voice_ja_36958902.mp3,lead silence 1.48 s; edge silence total 1.97 s; speech ratio 0.353
+Common Voice,common_voice_ja_28575762.mp3,edge silence total 1.53 s
+Common Voice,common_voice_ja_37248456.mp3,DNSMOS OVRL 2.781
+Common Voice,common_voice_ja_37211660.mp3,DNSMOS BAK 3.67; DNSMOS OVRL 2.988
+Common Voice,common_voice_ja_37247921.mp3,DNSMOS OVRL 2.944
+Common Voice,common_voice_ja_37186158.mp3,DNSMOS BAK 3.489; DNSMOS OVRL 2.806
+Common Voice,common_voice_ja_30884852.mp3,DNSMOS OVRL 2.606
+Common Voice,common_voice_ja_33940125.mp3,DNSMOS BAK 3.753; DNSMOS OVRL 2.293
+Common Voice,common_voice_ja_33940161.mp3,DNSMOS BAK 3.641; DNSMOS OVRL 2.308
+Common Voice,common_voice_ja_32467835.mp3,DNSMOS OVRL 2.58
+Common Voice,common_voice_ja_31711641.mp3,DNSMOS OVRL 2.676
+Common Voice,common_voice_ja_32570580.mp3,DNSMOS OVRL 2.618
+Common Voice,common_voice_ja_32886036.mp3,DNSMOS OVRL 2.793
+Common Voice,common_voice_ja_32534582.mp3,DNSMOS BAK 3.797; DNSMOS OVRL 2.758
+Common Voice,common_voice_ja_37247419.mp3,DNSMOS BAK 3.407; DNSMOS OVRL 2.712
+Common Voice,common_voice_ja_33165539.mp3,DNSMOS OVRL 2.678
+Common Voice,common_voice_ja_33817748.mp3,DNSMOS OVRL 2.415
+Common Voice,common_voice_ja_33920710.mp3,DNSMOS BAK 3.557; DNSMOS OVRL 2.653
+Common Voice,common_voice_ja_31711652.mp3,DNSMOS OVRL 2.753
+Common Voice,common_voice_ja_34546915.mp3,DNSMOS BAK 3.735; DNSMOS OVRL 2.61
+Common Voice,common_voice_ja_30965322.mp3,DNSMOS OVRL 2.926
+Common Voice,common_voice_ja_31303253.mp3,DNSMOS OVRL 2.915
+Common Voice,common_voice_ja_30885023.mp3,DNSMOS BAK 3.755; DNSMOS OVRL 2.796
+Common Voice,common_voice_ja_31418271.mp3,DNSMOS OVRL 2.651
+Common Voice,common_voice_ja_31219149.mp3,DNSMOS OVRL 2.957
+Common Voice,common_voice_ja_30714942.mp3,DNSMOS BAK 3.552; DNSMOS OVRL 2.474
+Common Voice,common_voice_ja_33730259.mp3,DNSMOS BAK 3.686; DNSMOS OVRL 2.499
+Common Voice,common_voice_ja_33730007.mp3,DNSMOS BAK 3.642; DNSMOS OVRL 2.477
+Common Voice,common_voice_ja_30714994.mp3,DNSMOS BAK 2.782; DNSMOS OVRL 2.346
+Common Voice,common_voice_ja_33100954.mp3,DNSMOS OVRL 2.872
+Common Voice,common_voice_ja_32705196.mp3,DNSMOS BAK 3.545; DNSMOS OVRL 2.625
+Common Voice,common_voice_ja_33339834.mp3,DNSMOS OVRL 2.687
+Common Voice,common_voice_ja_31769252.mp3,DNSMOS OVRL 2.718
+Common Voice,common_voice_ja_31303251.mp3,DNSMOS OVRL 2.759
+Common Voice,common_voice_ja_33086028.mp3,DNSMOS OVRL 2.923
+Common Voice,common_voice_ja_34372923.mp3,DNSMOS OVRL 2.394
+Common Voice,common_voice_ja_30885053.mp3,DNSMOS OVRL 2.729
+Common Voice,common_voice_ja_31752789.mp3,DNSMOS OVRL 2.935
+Common Voice,common_voice_ja_30715458.mp3,DNSMOS BAK 3.626; DNSMOS OVRL 2.606
+Common Voice,common_voice_ja_32106007.mp3,DNSMOS BAK 3.647; DNSMOS OVRL 2.095
+Common Voice,common_voice_ja_32399465.mp3,DNSMOS OVRL 2.942
+Common Voice,common_voice_ja_31752791.mp3,DNSMOS OVRL 2.628
+Common Voice,common_voice_ja_33798784.mp3,DNSMOS OVRL 2.898
+Common Voice,common_voice_ja_37247908.mp3,text mismatch: CER 0.38 (地区は役人で 二十九年 山形県から八百市県転任した)
