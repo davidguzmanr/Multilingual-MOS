@@ -12,6 +12,7 @@ Meta's MMS-TTS has no Japanese model, so the Japanese VITS system of the listeni
 | `prepare_jsut.py` | JSUT -> `data/JSUT-VITS/metadata.csv` (`audio_file\|text\|speaker_id`) and `transcripts.csv` for review |
 | `train_Japanese.sh` | Slurm job: resample into `$SLURM_TMPDIR`, then train (2 x L40S, global batch 64, 250k steps, fp16, no eval) |
 | `synthesize.py` | listening-test sentences -> `audios/<Language>/<System>/`, same layout and metadata as `src/synthesis/` |
+| `upload_hf.py` | checkpoint + model card + this code -> [davidguzmanr/VITS-JSUT-Japanese](https://huggingface.co/davidguzmanr/VITS-JSUT-Japanese) |
 
 ## What differs from the Open Bible recipe
 
@@ -54,7 +55,13 @@ python vits/prepare_jsut.py                                   # data/jsut_ver1.1
 sbatch vits/train_Japanese.sh                                 # checkpoints/VITS-Japanese/vits_japanese-<date>-<hash>/
 tensorboard --logdir checkpoints/VITS-Japanese
 python vits/synthesize.py --language Japanese --checkpoint checkpoints/VITS-Japanese/<run>/checkpoint_250000.pth
+python vits/upload_hf.py --checkpoint checkpoints/VITS-Japanese/<run>/checkpoint_250000.pth --dry_run   # then without
 ```
+
+The released model is [davidguzmanr/VITS-JSUT-Japanese](https://huggingface.co/davidguzmanr/VITS-JSUT-Japanese)
+(`checkpoint_250000.pth` of run `vits_japanese-December-01-2026_03+03AM-28397a5`, uploaded 2026-12-02). Its card has
+inference code that includes the kana front end, tested from a clean install. It reproduces the clips in
+`audios/Japanese/VITS/`: identical with TTS 0.22.0, correlation 0.9999 with coqui-tts 0.28.0.
 
 The job resumes from the newest checkpoint under its output folder when resubmitted after a preemption or the 2-day limit.
 Smoke test on one GPU (separate output folder, so the full run does not resume from it):
@@ -66,5 +73,7 @@ TARGET_STEPS=400 GLOBAL_BATCH=32 SAVE_STEP=200 PRINT_STEP=50 OUT=checkpoints/VIT
 ## Licence
 
 JSUT audio may be used for research and non-commercial purposes and may not be redistributed. `data/jsut_ver1.1/`,
-`data/JSUT-VITS/` and `checkpoints/` stay out of git; do not upload the checkpoint with `upload_vits.py` (its model card
-names the Open Bible data and CC BY-SA). The synthesized clips are model output, released under the study's terms.
+`data/JSUT-VITS/` and `checkpoints/` stay out of git. Upload the checkpoint with `upload_hf.py`, not open-bible-models'
+`upload_vits.py` (its card names the Open Bible data and CC BY-SA and leaves out the kana front end). The Hub card
+releases the model for research and non-commercial use only (`license: other`). The synthesized clips are model output,
+released under the study's terms.
