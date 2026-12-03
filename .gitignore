@@ -243,6 +243,7 @@ data/Open-Bible/
 # JSUT (training data for the Japanese EveryVoice/VITS; licence forbids redistribution)
 data/jsut_ver1.1/
 data/jsut_ver1.1.zip
+data/JSUT-VITS/
 # ground-truth and TTS audio live on Hugging Face, only metadata CSVs are tracked
 audios/**/*.wav
 audios/**/*.mp3

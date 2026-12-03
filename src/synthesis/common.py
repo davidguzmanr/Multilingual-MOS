@@ -96,3 +96,14 @@ def run(system, model_id, language, synth, voices, params, limit=None, overwrite
           f"| voices {meta.voice_id.value_counts().to_dict()} -> {d}/metadata.csv")
     if missing: print(f"MISSING {len(missing)} clip(s), rerun to fill them: {', '.join(missing)}")
     return meta
+
+
+def write_model_input(language, system, meta, inputs):
+    """model_input.csv next to metadata.csv, for systems whose text front end rewrites the sentence (Japanese -> katakana):
+    clip_id, text, model_input for the clips made in this run (`inputs`: text -> model input); clips kept from an earlier run
+    keep their row. No-op when nothing was converted (dry run, or every clip kept)."""
+    if meta is None or not inputs: return
+    path = f"{REPO}/audios/{language}/{system}/model_input.csv"
+    old = pd.read_csv(path, dtype=str) if os.path.exists(path) else pd.DataFrame(columns=["clip_id", "text", "model_input"])
+    new = meta[meta.text.isin(inputs)][["clip_id", "text"]].assign(model_input=lambda d: d.text.map(inputs))
+    pd.concat([old[~old.clip_id.isin(new.clip_id)], new]).sort_values("clip_id").to_csv(path, index=False)
