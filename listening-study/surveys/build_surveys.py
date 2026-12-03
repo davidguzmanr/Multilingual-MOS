@@ -12,17 +12,18 @@ They are the record of what those annotators saw, so an existing <Language>/ fol
 --overwrite is given. Languages added later get the current wording from survey_text.py.
 
 Stimuli come from the Hugging Face dataset davidguzmanr/multilingual-mos-listening-test. Its root clips.csv
-has one row per clip (language, system, dataset, clip_id, text, duration, URL) with URLs pinned to the audio
-commit, so the surveys keep working if clips are regenerated later under the same names. A copy is kept here
-as clips.csv; --refresh downloads it again from the pinned commit.
+has one row per clip (language, system, dataset, clip_id, text, duration, URL) with URLs pinned to the commit
+that holds that language's audio (AUDIO_SHAS: one commit per upload wave), so the surveys keep working if clips
+are regenerated later under the same names. A copy is kept here as clips.csv; --refresh downloads it again from
+the pinned commit CLIPS_SHA.
 
 Per language this writes surveys/<Language>/:
-    labeling_config.xml   paste into the project's labeling interface (same for every language)
+    labeling_config.xml   paste into the project's labeling interface (same for every language of a wave)
     tasks.json            import into the project; blind (no system name in what annotators see)
     tracking.csv          task_uid -> clip_id, dataset, system, URL; join with the exported annotations
 
-    python listening-study/surveys/build_surveys.py                       # all three languages
-    python listening-study/surveys/build_surveys.py --languages Yoruba
+    python listening-study/surveys/build_surveys.py                       # every language without a folder yet
+    python listening-study/surveys/build_surveys.py --languages Hindi Vietnamese Japanese Korean Indonesian --refresh
     python listening-study/surveys/build_surveys.py --refresh             # re-download clips.csv first
     python listening-study/surveys/build_surveys.py --api-key TOKEN       # also create the projects and import the tasks
     python listening-study/surveys/build_surveys.py --languages Hausa --overwrite   # rebuild a deployed folder (changes the record)
@@ -43,10 +44,13 @@ from survey_text import LABELING_CONFIG, instructions_html  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 HF_REPO = "davidguzmanr/multilingual-mos-listening-test"
-AUDIO_SHA = "a6ea421b24215d966c5e596673c4d45898938175"   # commit with the audio; every URL must point here
-CLIPS_SHA = "0db14352e1d4c90c29c1db120b650154d0cc24e5"   # commit whose clips.csv is pinned to AUDIO_SHA
+WAVE1 = "a6ea421b24215d966c5e596673c4d45898938175"       # 2026-11-25: Yoruba, Swahili, Hausa audio
+WAVE2 = "846c304677c48f30853fccf666cd3da0b6aa2512"       # 2026-12-03: Hindi, Vietnamese, Japanese, Korean, Indonesian audio
+AUDIO_SHAS = {"Yoruba": WAVE1, "Swahili": WAVE1, "Hausa": WAVE1,
+              "Hindi": WAVE2, "Vietnamese": WAVE2, "Japanese": WAVE2, "Korean": WAVE2, "Indonesian": WAVE2}   # every URL of a language must point at its commit
+CLIPS_SHA = "3c299c175a0608a52a7bc53221b39d21d28621cf"   # commit whose clips.csv holds all languages, pinned as in AUDIO_SHAS
 CLIPS_URL = f"https://huggingface.co/datasets/{HF_REPO}/resolve/{CLIPS_SHA}/clips.csv"
-LANGUAGES = {"Yoruba": "yo", "Swahili": "sw", "Hausa": "ha"}
+LANGUAGES = {"Yoruba": "yo", "Swahili": "sw", "Hausa": "ha", "Hindi": "hi", "Vietnamese": "vi", "Japanese": "ja", "Korean": "ko", "Indonesian": "id"}
 SEED = 42
 DEFAULT_BASE_URL = "https://app.humansignal.com"
 
@@ -61,8 +65,8 @@ def load_clips(refresh: bool) -> list[dict]:
         rows = list(csv.DictReader(f))
     need = {"language", "system", "dataset", "clip_id", "text", "duration_s", "url"}
     assert need <= set(rows[0]), f"clips.csv is missing columns: {need - set(rows[0])}"
-    bad = [r["url"] for r in rows if f"/resolve/{AUDIO_SHA}/" not in r["url"]]
-    assert not bad, f"{len(bad)} URLs are not pinned to {AUDIO_SHA[:8]}, e.g. {bad[0]}"
+    bad = [r["url"] for r in rows if f"/resolve/{AUDIO_SHAS.get(r['language'], '?')}/" not in r["url"]]
+    assert not bad, f"{len(bad)} URLs are not pinned to their language's audio commit, e.g. {bad[0]}"
     assert all(r["text"].strip() for r in rows), "empty reference text"
     for lang in LANGUAGES:
         sub = [r for r in rows if r["language"] == lang]
@@ -111,7 +115,7 @@ def create_project_and_import(lang: str, tasks: list[dict], api_key: str, base_u
     r = requests.post(f"{base}/api/projects", headers=headers, timeout=30,
                       json={"title": f"Multilingual MOS - {lang}", "label_config": LABELING_CONFIG,
                             "description": f"Blind two-question MOS listening test, {lang}. {len(tasks)} clips, "
-                                           f"audio pinned to {HF_REPO}@{AUDIO_SHA[:8]}, shuffle seed {SEED}."})
+                                           f"audio pinned to {HF_REPO}@{AUDIO_SHAS[lang][:8]}, shuffle seed {SEED}."})
     r.raise_for_status()
     pid = r.json()["id"]
     r = requests.post(f"{base}/api/projects/{pid}/import", headers=headers, json=tasks, timeout=300)
@@ -129,7 +133,7 @@ def main() -> None:
                     help="rebuild a <Language>/ folder that already exists (the deployed surveys are kept as a record)")
     a = ap.parse_args()
     rows = load_clips(a.refresh)
-    print(f"clips.csv: {len(rows)} stimuli, audio pinned to {HF_REPO}@{AUDIO_SHA[:8]}")
+    print(f"clips.csv: {len(rows)} stimuli ({CLIPS_SHA[:8]}), audio pinned per language to {HF_REPO}@{{{', '.join(sorted({s[:8] for s in AUDIO_SHAS.values()}))}}}")
     for lang in a.languages:
         if (HERE / lang).exists() and not a.overwrite:
             print(f"{lang}: {(HERE / lang).relative_to(HERE.parent.parent)}/ exists (deployed survey, kept as a record); skipping, pass --overwrite to rebuild")
