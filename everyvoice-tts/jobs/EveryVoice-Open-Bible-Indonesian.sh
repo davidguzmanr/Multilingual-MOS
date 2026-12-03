@@ -54,6 +54,13 @@ HIFIGAN_UNIVERSAL_V1_EVERYVOICE_CKPT="/home/davidguz/scratch/Repositories/Multil
 #   With DDP, each GPU processes its own mini-batch per step, so the effective
 #   batch size doubles. To process the same total amount of data as 500k steps
 #   on 1 GPU, set max_steps=250000 (passed via --config-args below).
+#
+# NOTE on max_epochs: Lightning stops at whichever of max_steps / max_epochs comes first, and the configs say
+#   max_epochs=1000. One epoch is ~N/64 steps here (batch 32 x 2 GPUs), so 1000 epochs is ~120k steps for JSUT
+#   (7,661 utts), ~200k for KSS (12,854) and ~31k for INDspeech (1,972), short of 250k / 100k. The pilot raised
+#   max_epochs when needed too (Lingala: 2000; every pilot checkpoint is at 250k / 100k steps), so both stages
+#   get max_epochs=10000 below and max_steps decides. Checkpoints are saved every 5000 steps (ckpt_steps in the
+#   yaml) instead of every epoch, which would be ~8,000 saves of 219 MB / 988 MB for INDspeech.
 ##################################################################
 
 ##################################################################
@@ -79,6 +86,7 @@ everyvoice train text-to-spec config/everyvoice-text-to-spec.yaml \
     --config-args model.multilingual=false \
     --config-args model.multispeaker=true \
     --config-args training.max_steps=250000 \
+    --config-args training.max_epochs=10000 \
     --config-args training.batch_size=32 \
     --config-args training.val_check_interval=5000 \
     --config-args "training.vocoder_path=${HIFIGAN_UNIVERSAL_V1_EVERYVOICE_CKPT}"
@@ -132,6 +140,7 @@ everyvoice train spec-to-wav config/everyvoice-spec-to-wav.yaml  \
     --config-args training.finetune=True \
     --config-args training.optimizer.learning_rate=0.00001 \
     --config-args training.max_steps=100000 \
+    --config-args training.max_epochs=10000 \
     --config-args training.batch_size=32 \
     --config-args training.val_check_interval=5000
 

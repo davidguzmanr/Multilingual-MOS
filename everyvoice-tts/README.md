@@ -47,8 +47,9 @@ transcripts. That works for alphabetic scripts but not for the raw Japanese and 
 - **Korean:** KSS uses 1,226 distinct syllables, 488 of them seen fewer than 10 times, and a test sentence can contain a
   syllable never seen in training. Decomposing into conjoining jamo (Unicode NFD) leaves 65 symbols, and initial and final
   consonants stay distinct (ᄀ vs ᆨ). EveryVoice's tokenizer is a regex over the symbol list, so each jamo is one token
-  (checked: a 47-code-point sentence gives 47 tokens). **NFC normalization undoes this**, so it must stay off in the wizard.
-- **Indonesian:** none; lowercase in the wizard.
+  (checked: a 47-code-point sentence gives 47 tokens), provided the symbol list holds the jamo and not the syllables the
+  wizard writes (see below). **NFC normalization undoes this**, so it must stay off in the wizard.
+- **Indonesian:** none; case is kept, as in the pilot models.
 
 ## Prepare the data
 
@@ -75,19 +76,45 @@ INDspeech are downloaded into `data/KSS/` and `data/INDspeech/` if missing (INDs
 `HF_HOME` pointing at the token). Existing wavs are kept on a rerun unless `--overwrite` is given. Run time: about 1.5 min for
 Korean, 40 s for Japanese, 10 s for Indonesian.
 
-## Wizard answers (`everyvoice new-project`)
+## Wizard projects (`everyvoice new-project`)
 
-| Question | Japanese | Korean | Indonesian |
-|---|---|---|---|
-| wavs directory | `data/EveryVoice/Japanese/wavs` | `data/EveryVoice/Korean/wavs` | `data/EveryVoice/Indonesian/wavs` |
-| filelist / format | `data/EveryVoice/Japanese/metadata.psv`, psv | `.../Korean/metadata.psv`, psv | `.../Indonesian/metadata.psv`, psv |
-| sample rate | 48000 | 44100 | 16000 |
-| text representation | characters | characters | characters |
-| speaker / language column | yes: `speaker`, `language` | same | same |
-| text transformations | none needed | **none: not NFC** (it recomposes the jamo into syllables) | Lowercase |
+`EveryVoice-<Language>/` are the wizard's projects, made from `data/EveryVoice/<Language>/wavs` and `metadata.psv` (psv,
+characters, no text transformation). They are git-ignored, so the config changes below exist only on disk, and rerunning
+the wizard would undo them. The wizard rewrites the filelist as `<Corpus>-filelist.psv`
+(`basename|language|speaker|characters|phones`, speaker `speaker_0`, language `und`). The `phones` column is an `und` g2p guess and is not used, since the models train on characters. The sample rate the
+wizard asks for is not written into the config: preprocessing reads each file's own rate and resamples it to 22,050 Hz,
+as for the pilot. Apart from the paths, the configs are byte-identical to the pilot's (checked against
+`multilingual-tts/EveryVoice-OpenBible-Yoruba`), except for two changes made after the wizard:
 
-All three filelists were read back with EveryVoice's own readers (`generic_psv_filelist_reader` and the wizard's
-`read_unknown_tabular_filelist`): headers as above, every listed wav present, Korean jamo intact.
+- **Korean symbol list.** The wizard builds the symbol list from Unicode grapheme clusters, and in NFD text a cluster is a
+  whole syllable (ᄀ+ᅡ = 가), so `KSS_characters` came out as 1,226 syllables. The tokenizer matches symbols longest
+  first, so the text would have been tokenized into syllables again. `KSS_characters` is now the 65 jamo of the filelist
+  (the wizard's version is not kept). Every filelist line now tokenizes into one token per code point, with no unknown
+  symbols, for all three languages.
+- **Checkpointing** (`everyvoice-text-to-spec.yaml`, `everyvoice-spec-to-wav.yaml`, all three): `ckpt_steps: 5000`,
+  `ckpt_epochs: null` instead of a checkpoint every epoch. See below.
+
+Indonesian keeps upper case. Lowercase is not needed: the pilot models kept case too (e.g. Yoruba and Vietnamese have
+upper-case symbols).
+
+## Training (`jobs/EveryVoice-Open-Bible-<Language>.sh`)
+
+These are the pilot's job scripts with the Killarney env and paths: 2 L40S, DDP, preprocess with `max_audio_length=15` and
+`train_split=1.0`, validation = the first 511 training utterances, 250k text-to-spec steps (batch 32 per GPU), vocoder
+matching, and 100k HiFi-GAN fine-tuning steps from `checkpoints/hifigan_universal_v1_everyvoice.ckpt`. Every pilot
+checkpoint on the Hub is at exactly 250k / 100k steps; Lingala, the smallest pilot dataset (12.9k utterances), got there
+with `max_epochs=2000`.
+
+- **`max_epochs=10000`** for both stages. Lightning stops at whichever of `max_steps` / `max_epochs` comes first, and one
+  epoch is about N/64 steps. With the configs' `max_epochs: 1000`, training would stop at ~120k steps for JSUT, ~200k for
+  KSS and ~31k for INDspeech, and the INDspeech vocoder at ~31k.
+- **Checkpoint every 5,000 steps.** Saving every epoch would mean ~8,000 text-to-spec saves (219 MB each) and ~3,200
+  vocoder saves (988 MB each) for INDspeech. This changes only how often weights are saved, not training; `last.ckpt` is
+  still written at 250k / 100k.
+- Epoch-based settings still scale with corpus size: `attn_bin_loss_warmup_epochs: 100` is ~38k steps for Yoruba, ~20k for
+  KSS and Lingala, ~12k for JSUT and ~3k for INDspeech. This difference was already present among the pilot languages,
+  so it was left as is.
+- The script is not resumable: if it hits the 2-day limit, the rerun preprocesses again and trains from step 0.
 
 ## Open issues before training and synthesis
 
@@ -95,11 +122,11 @@ All three filelists were read back with EveryVoice's own readers (`generic_psv_f
   `vits/kana.py` for Japanese, NFD for Korean. `src/synthesis/everyvoice_tts.py` passes the text as is, so it needs this
   added, and `--repo-id` pointing at the new checkpoints (its default `multilingual-tts/EveryVoice-OpenBible-<Language>`
   does not exist for these languages).
-- **EveryVoice version.** This env has everyvoice 0.3.1; the Open Bible checkpoints were trained with 0.4.x (FastSpeech2
-  model version 1.2) and the Mila synthesis env `Multilingual-MOS-everyvoice` runs 0.4.1. 0.4.1 upgrades older checkpoints
-  automatically when it loads them, so a 0.3.1 checkpoint should synthesize there, but the recipe then differs from the
-  pilot models in the EveryVoice version. 0.4.1 needs torch 2.7.1, which the Alliance wheelhouse has for Python 3.11-3.13
-  (not 3.10), so matching the pilot would mean a new Python 3.11 env.
+- **EveryVoice version.** Not an issue for the checkpoint format. EveryVoice 0.3.1 in this env writes FastSpeech2 model
+  version 1.2 and HiFi-GAN 1.0, the same versions as the pilot checkpoints (read from their `model_info`). The pilot
+  was trained on Mila in the conda env `EveryVoice` with Lightning 2.6.1; this env has 2.6.6. The Mila synthesis env
+  (`Multilingual-MOS-everyvoice`, 0.4.1) loads 1.2 checkpoints, as it does the pilot's. The "need everyvoice 0.4.x" in
+  the docstring of `src/synthesis/everyvoice_tts.py` refers to that env, not to the checkpoint format.
 - **Indonesian is small and narrow-band.** 1.9 h, against 10-13 h for Japanese and Korean, and 16 kHz, below the 22,050 Hz
   the Open Bible EveryVoice models used, so its output has no content above 8 kHz whatever the output rate. Expect a weaker
   model; for the listening test that is not a problem in itself, but it should be noted with the results.

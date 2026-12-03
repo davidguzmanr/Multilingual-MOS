@@ -263,3 +263,5 @@ data/annotations/
 everyvoice-tts/EveryVoice-Japanese/
 everyvoice-tts/EveryVoice-Korean/
 everyvoice-tts/EveryVoice-Indonesian/
+# SLURM job logs
+everyvoice-tts/**/*.out

@@ -19,7 +19,8 @@ Text given to EveryVoice (character input, as in the Open Bible EveryVoice model
                 (Unicode NFD): 1,226 distinct syllables, 488 seen < 10 times -> ~67 jamo. The dataset's own `decomposed_script` is
                 not used (22 rows are broken, e.g. 의미ᅡᆸ니까). Do NOT pick "NFC Normalization" in the wizard: it recomposes the
                 jamo into syllables. EveryVoice tokenises per code point, so the jamo stay separate tokens.
-    Indonesian  the transcript as is (Latin letters and . , ? ! -; no digits). Pick "Lowercase" in the wizard.
+    Indonesian  the transcript as is (Latin letters and . , ? ! -; no digits); case is kept, as in the pilot Open Bible models.
+The wizard's symbol list groups NFD jamo back into syllables (grapheme clusters): replace KSS_characters with the jamo (README).
 Utterances are dropped when longer than --max-s (15 s, the cap of the Open Bible EveryVoice runs), when the front end cannot read
 a character (Japanese), or when the sentence is one of the listening-test sentences in audios/<Language>/ground-truth/metadata.csv
 (none are, checked here on every run). INDspeech's `test` split is the 40-sentence MOS list the Indonesian ground truth is drawn
