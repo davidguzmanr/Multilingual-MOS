@@ -116,20 +116,60 @@ with `max_epochs=2000`.
   so it was left as is.
 - The script is not resumable: if it hits the 2-day limit, the rerun preprocesses again and trains from step 0.
 
-## Open issues before training and synthesis
+Runs (December 2026, Killarney): all three reached 250k / 100k steps; whole jobs 18 h 17 min (JSUT), 12 h 22 min (KSS),
+13 h 34 min (INDspeech).
+
+## Models on the Hub (`upload_hf.py`, `test_card.py`)
+
+| Language | Repo |
+|---|---|
+| Japanese | [davidguzmanr/EveryVoice-JSUT-Japanese](https://huggingface.co/davidguzmanr/EveryVoice-JSUT-Japanese) |
+| Korean | [davidguzmanr/EveryVoice-KSS-Korean](https://huggingface.co/davidguzmanr/EveryVoice-KSS-Korean) |
+| Indonesian | [davidguzmanr/EveryVoice-INDspeech-Indonesian](https://huggingface.co/davidguzmanr/EveryVoice-INDspeech-Indonesian) |
+
+Each repo has `feature_prediction.ckpt` and `vocoder.ckpt` (the two `last.ckpt`), `config/`, `code/` (`prepare_data.py`,
+the Slurm job without its `#SBATCH --mail-*` lines, and `kana.py` for Japanese) and a model card whose Python snippet is
+complete: download, the language's text front end, a check against the training vocabulary, and synthesis. The training
+filelists are not uploaded (corpus transcripts). `upload_hf.py` stops if the checkpoints disagree with what the card says
+(steps, batch, learning rates, audio features, symbol table) or if the code in `code/` is not committed and pushed.
+
+```bash
+python everyvoice-tts/upload_hf.py --language Japanese Korean Indonesian --dry_run   # cards in checkpoints/hf-<repo>/
+python everyvoice-tts/upload_hf.py --language Japanese Korean Indonesian             # one commit per repo
+# run a card's snippet as written: before upload from local checkpoints, afterwards from the Hub
+python everyvoice-tts/test_card.py --card checkpoints/hf-EveryVoice-KSS-Korean/README.md --local everyvoice-tts/EveryVoice-Korean --out /tmp/kss "저는 학생입니다."
+python everyvoice-tts/test_card.py --repo_id davidguzmanr/EveryVoice-KSS-Korean --out /tmp/kss "저는 학생입니다."
+```
+
+Run both on a compute node (they load the checkpoints). Intelligibility of the 34 listening-test sentences (the cards'
+snippet, Whisper large-v3-turbo, CER): Japanese median 3.2% (katakana), Korean 13.2% (syllables), Indonesian 1.7%
+(letters; 0.9% without the transcripts where Whisper writes numbers as digits). Korean is the weak one, and not because
+of the front end: on 20 KSS training sentences its median CER is 0%, as for the real recordings. KSS's sentences are short
+(0.8-9 s, 3.6 s on average) and the test sentences are longer news and FLEURS sentences.
+
+## Open issues before synthesis
 
 - **Synthesis front end.** The listening-test sentences must go through the same front end as the training text:
   `vits/kana.py` for Japanese, NFD for Korean. `src/synthesis/everyvoice_tts.py` passes the text as is, so it needs this
-  added, and `--repo-id` pointing at the new checkpoints (its default `multilingual-tts/EveryVoice-OpenBible-<Language>`
-  does not exist for these languages).
-- **EveryVoice version.** Not an issue for the checkpoint format. EveryVoice 0.3.1 in this env writes FastSpeech2 model
-  version 1.2 and HiFi-GAN 1.0, the same versions as the pilot checkpoints (read from their `model_info`). The pilot
-  was trained on Mila in the conda env `EveryVoice` with Lightning 2.6.1; this env has 2.6.6. The Mila synthesis env
-  (`Multilingual-MOS-everyvoice`, 0.4.1) loads 1.2 checkpoints, as it does the pilot's. The "need everyvoice 0.4.x" in
-  the docstring of `src/synthesis/everyvoice_tts.py` refers to that env, not to the checkpoint format.
+  added (the cards' `front_end` and `synthesize` are the reference), and `--repo-id` pointing at the new repos (its
+  default `multilingual-tts/EveryVoice-OpenBible-<Language>` does not exist for these languages). In the listening-test
+  sentences the front ends leave out only quotation marks, middle dots and parentheses (Korean, Indonesian): no digits or
+  Latin letters.
+- **EveryVoice version: use 0.3.1-0.4.1, not 0.5.0.** EveryVoice 0.3.1 in this env writes FastSpeech2 model version 1.2
+  and HiFi-GAN 1.0, the same versions as the pilot checkpoints (read from their `model_info`). 0.4.1 (the Mila synthesis
+  env `Multilingual-MOS-everyvoice`) also has model version 1.2: it reads the checkpoints as they are, builds the same
+  symbol table, and gives the same audio (checked for all three, waveform correlation 0.999-1.000 on GPU). 0.5.0 (model
+  version 1.3) converts 1.2 checkpoints by rebuilding their symbol table without the 12 built-in symbols that 0.3.1
+  puts first (`\x80`, space, `<SEMICOL>`, `<HYPHEN>`, `<PERIOD>`, `<COLON>`, `<COMMA>`, `<PAREN>`, `<QUOTE>`, `<EXCL>`,
+  `<QINT>`, `<EPS>`), so every embedding row is attributed to the wrong symbol: Japanese and Korean load but are
+  gibberish (Whisper: ぜいわほゆるぜやおもむせきぜ for 東京の天気は晴れです), Indonesian fails to load (its letters are in both
+  the characters and the unused phones lists, so the rebuilt table is longer than the embedding). The cards pin
+  `everyvoice>=0.3.1,<0.5` and their snippet stops on 0.5. The `except ImportError` 0.5.0 branch in
+  `src/synthesis/everyvoice_tts.py` should become the same guard. This is probably an EveryVoice bug worth reporting
+  upstream (the 1.2 -> 1.3 conversion assumes 0.4.x-style symbol tables).
 - **Indonesian is small and narrow-band.** 1.9 h, against 10-13 h for Japanese and Korean, and 16 kHz, below the 22,050 Hz
   the Open Bible EveryVoice models used, so its output has no content above 8 kHz whatever the output rate. Expect a weaker
   model; for the listening test that is not a problem in itself, but it should be noted with the results.
 - **Licences.** JSUT: research and non-commercial use, no redistribution. KSS and INDspeech: CC BY-NC-SA 4.0 (INDspeech
-  public copies only with the authors' permission). If the checkpoints are uploaded, their model cards must state these
-  licences, not the CC BY-SA of the Open Bible EveryVoice cards.
+  public copies only with the authors' permission). The model cards state these licences, not the CC BY-SA of the Open
+  Bible EveryVoice cards, and no corpus audio or text is uploaded.
